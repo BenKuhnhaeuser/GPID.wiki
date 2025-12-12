@@ -1,5 +1,11 @@
-Welcome to the GeneParliamentID wiki!  
-These pages contain detailed instructions and tutorials on how to run and calibrate the GeneParliamentID (GPID) pipeline.
+Welcome to the *GeneParliamentID* wiki! This page offers a broad overview of the GeneParliamentID (GPID) pipeline. 
+For details on the following topics, please visit the dedicated wiki pages:
+- [Setup](https://github.com/BenKuhnhaeuser/GPID/wiki/Setup)
+- [Pipeline inputs](https://github.com/BenKuhnhaeuser/GPID/wiki/Pipeline-inputs)
+- [Building a reference dataset](https://github.com/BenKuhnhaeuser/GPID/wiki/Reference-dataset)  
+- [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration)
+- [Interpretation of results](https://github.com/BenKuhnhaeuser/GPID/wiki/Interpretation)
+- [Tutorial](https://github.com/BenKuhnhaeuser/GPID/wiki/Tutorial)
 
 # Overview
 GPID is a pipeline for multi-gene DNA barcoding.  
@@ -44,7 +50,7 @@ Example outputs of a test sample of a tropical mahogany timber sample.
 Includes data check and confidence estimate. The data check is a test whether the user-definied minimum parliament size is met. The confidence estimate is based on the support for the top identification and method calibration using a set of test samples.    
 - Probability correct: correct identification to species
 - Probability close: correct identification to user-defined species group
-- Probability wrong: incorrect identification to 
+- Probability wrong: incorrect identification 
 
 |Rank|Identification|Species Group|Support (%)|Support (count)|Parliament size (count)|Data check|Probabilty correct (%)|Probability close (%)|Probability wrong (%)| 
 |----|--------------|-------------|-----------|---------------|-----------------------|----------|------------------|-----------------|-----------------|
