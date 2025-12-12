@@ -47,7 +47,7 @@ Once you have downloaded the GitHub repository and installed the dependencies, y
 1. Activate conda environment:  
 `conda activate gpid`  
 2. Run GPID pipeline:  
-`bash gpid.sh`
+`bash gpid.sh --input <file> [--performance <file>] [--thresholds <file>] [--confidence <file>] [--grouping <file>]`  
   
 When you are done, deactivate the conda environment again using:  
 `conda deactivate`
