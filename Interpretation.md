@@ -4,7 +4,7 @@ This page will guide you through interpretation of the identification results re
 The GeneParliamentID pipeline summarises all individual gene identifications in a **Gene Parliament**, which represents the percentage of genes supporting all competing identifications. The Gene Parliament is presented both as a table and as a figure.
 
 ## Gene Parliament table
-Example file `<Sample1>_gpid.csv`:  
+Example file `Sample_1_gpid.csv`:  
   
 | Sample | Rank | Identification | Species Group | Support (%) | Support (count) |Parliament size (count)| Data check | ID correct (%) | ID close (%) |ID wrong (%)| 
 |------|----------------|---------------|-------------|-----------------|-----------------------|----------|--------------|------------|------------|-|
@@ -27,15 +27,15 @@ Example file `<Sample1>_gpid.csv`:
   - `PASS` if the threshold is met 
   - `FAIL` if the threshold is not met, i.e. if there is insufficent data for reliable identification. The fields `ID correct (%)`, `ID close (%)` and `ID wrong (%)` display `NA` in this case.  
   
-The identification supported by most genes is the **top identification**. For the top identification only, the following additional variables are given:
+The identification supported by most genes is the **top identification**. For the top identification only, the following additional variables are given based on the percentage of genes supporting the top identification and the confidence calibration file (see [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration#4-estimate-confidence-in-identification)):
 - `ID correct (%)`: Probability that the top identification is `correct`, i.e. correct to species level
 - `ID close (%)`: Probability that the top identification is `close`, i.e. correct to species group (if provided)
 - `ID wrong (%)`: Probability that the top identification is `wrong`, i.e. neither correct to species nor to species group
 
 ## Gene Parliament figure
-For more intuitive interpretation, the Gene Parliament is also represented as a type of bar chart termed a lollipop plot:
+For more intuitive interpretation, the Gene Parliament is also represented as a type of bar chart termed a "lollipop plot":
   
-Example file `<Sample1>_gpid.pdf`:  
+Example file `Sample_1_gpid.pdf`:  
 <img width="800" alt="Entandrophragma_angolense_CQL_EA9_geneparliament" src="https://github.com/user-attachments/assets/55f1da3a-6ba0-4b60-b796-15fea08508d1" />
 
 **Interpretation of the Gene Parliament plot:**
