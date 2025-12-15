@@ -220,7 +220,7 @@ This step assesses the impact of different minimum thresholds of parliament size
 
 Based on the outputs produced, the optimal parliament size threshold for the dataset needs to be specified.
 
-## 4. Estimate confidence in top identification
+## 4. Estimate confidence in identification
 This step estimates confidence in the top identification for each test sample, i.e. the identification with the highest support in the Gene Parliament.  
 
 First, the top identification for each sample is retrieved.  
@@ -230,13 +230,30 @@ Second, the top identifications are assigned to "bins" depending on the percenta
 - For each bin, the percentage of correct, close and wrong identifications is estimated, and the number of samples assigned to the bin is calculated  
 By default, confidence estimates are produced for between 1 and 10 bins (the number of bins can be adjusted freely). For example, if the number of bins is set to 5, five categories of 0-20%, >20-40%, >40-60%, >60-80% and >80-100% are created. A top identification supported by 37% of genes would be assigned the category ">20-40%".
 
-For each number of bins, a plot showing support for each bin is produced. Based on these results, the optimal number of bins into which support should be divided to calculate support needs to be specified.
-- To make this decision, compare the plots produced for different numbers of bins
-- Note that there is a trade-off between too few bins, where you lose resolution, and too many bins, which may be unrepresentative due to low number of samples
+For each number of bins, a plot showing support for each bin is produced.  
+
+Based on these results, the optimal number of bins for the dataset needs to be specified.  
+  
+Guidelines:
+- Each bin should contain multiple samples to allow an estimate of the accuracy of identification for the bin
+- There is a trade-off between too few bins and too many bins
+  - Too few bins: loss of resolution
+  - Too many bins: some bins may be unrepresentative due to the low number of samples, or even contain no samples at all
+- Increasing the number of test samples may allow to also increase the number of bins and therefore the granularity of confidence assessments
 
 **Example:**  
+The below figures shows confidence estimates of the same test data depending on whether support is divided into 3, 5 or 7 bins. Note that there are very few samples falling into the first (leftmost) bin.   
+The figure with 5 bins includes samples in all bins and contains more detailed information than the figure with 3 bins. While the figure with 7 bins contains even more detailed information, there are no samples in the first bin, and confidence can therefore not be estimated for this bin.  
+In this case, estimating confidence using 5 bins might be the preferred choice for a maximum granularity in the confidence assessments whilst being able to assess confidence for all bins.  
+
 <img width="400" alt="Confidence_3_bins" src="https://github.com/user-attachments/assets/9da11250-2b52-475c-acbc-67f89e49204b" /> 
 <img width="400" alt="Confidence_5_bins" src="https://github.com/user-attachments/assets/7f02ec2d-a805-41d3-84fd-dbf49cd6407d" /> 
 <img width="400" alt="Confidence_7_bins" src="https://github.com/user-attachments/assets/c5527395-5173-4f49-9d12-639a515ee2df" /> 
 
+## Outputs: calibration files
+Based on the optimal thresholds and parameters specified in the script, the following calibration files are produced at the end of the script:  
+- Gene performance table: `calibration_gene_performance.csv`
+- Filtering thresholds: `calibration_filtering_thresholds.csv`
+- Confidence estimates: `calibration_confidence_support.csv`  
 
+These calibration files can be directly used as input in the GeneParliamentID pipeline.
