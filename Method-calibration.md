@@ -126,7 +126,7 @@ GAATCTCAGATATCAACATCTCGCCGTTGGTGCCTTACGTGTATACTTACATGTATATGT
 TCAACTCTAGCTCTGATTAACAGTTCCGGCACATTGGTTTCTGTACAAAAGGCAATTGCT
 ```  
 
-# Get best match per gene and sample
+# Preparation: Get best match per gene and sample
 As a preparation for method calibration, we need to match all test samples against the reference dataset using BLAST, gene by gene.  
 
 ### Load environment and specify files
