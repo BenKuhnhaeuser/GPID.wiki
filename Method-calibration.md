@@ -24,8 +24,8 @@ After each calibration step, the optimal thresholds need to be **manually specif
 
 To allow full flexibility in selecting parameters, method calibration is conducted as an interactive R script `calibration.R`. 
 
-# Data requirements
-### Test dataset
+# Requirements
+## Test dataset
 Directory containing multiple unaligned genes, each comprising all retrieved sequences for the test samples.  
     
 **Requirements:**  
@@ -75,7 +75,7 @@ GAATCTCAGATATCAACATCTCGCCGTTGGTGCCTTACGTGTATACTTACATGTATATGT
 TCAACTCTAGCTCTGATTAACAGTTCCGGCACATTGGTTTCTGTACAAAAGGCAATTGCT
 ```  
 
-### Reference dataset
+## Reference dataset
 Directory containing multiple unaligned genes, each comprising all retrieved sequences for the test samples.  
 The structure and requirements are the same as for the test dataset.   
     
@@ -125,3 +125,95 @@ TACGAGTTTACAGAATGTCCAAATTGTTATGGTCGTGGGAAACTTGTGTGTCCGGTTTGC
 GAATCTCAGATATCAACATCTCGCCGTTGGTGCCTTACGTGTATACTTACATGTATATGT
 TCAACTCTAGCTCTGATTAACAGTTCCGGCACATTGGTTTCTGTACAAAAGGCAATTGCT
 ```  
+
+# Get best match per gene and sample
+As a preparation for method calibration, we need to match all test samples against the reference dataset using BLAST, gene by gene.  
+
+### Load environment and specify files
+Enable conda environment  
+`conda activate gpid`
+
+Specify path to test sample directory (CHANGE TO YOUR PATH)  
+`test_dir=<PATH/TO/TEST_DIR>`  
+
+Specify path to reference directory (CHANGE TO YOUR PATH)  
+`ref_dir=<PATH/TO/REF_DIR>`  
+
+Provide list with all genes  
+`genelist=genelist.txt`  
+- The file `genelist.txt` needs to contain the names of all genes that were retrieved, one per line. 
+  For example:  
+  ```
+  Gene1
+  Gene2
+  Gene3
+  ```
+
+### Run BLAST on all genes 
+The following script matches the test samples against the reference samples for each gene in the gene list. It then retrieves the best match per gene and sample, and combines them in a single file `blast.tsv` that serves as input for method calibration.  
+```
+for gene in `cat $genelist`; do
+
+        # Make BLAST database
+        makeblastdb -in "$ref_dir"/"$gene".FNA -parse_seqids -dbtype nucl
+
+        # Match query samples against BLAST database
+        blastn -query "$test_dir"/"$gene".FNA -db "$ref_dir"/"$gene".FNA -task megablast -outfmt "6 qseqid sseqid pident length mismatch gapopen evalue bitscore" -max_target_seqs 1000000 |
+
+        # Sort by query (k1,1) and then by bit score (k8,8), descending and numerical (rn), shuffing identical reference queries (k2,2R)
+        sort -t $'\t' -k1,1 -k8,8rn -k2,2R |
+
+        # Get first match per query (which is the one with the highest bit score)
+        awk '!seen[$1]++' |
+
+        # Add gene name as the first column
+        awk -v genename="$gene" '{print genename "\t" $0}' ; done |
+
+        # Add header row and combine individual searches in a single file
+        sed '1i gene\tquery\ttarget\tpident\tlength\tmismatch\tgapopen\tevalue\tbitscore' > blast.tsv
+```
+
+# Method calibration
+Method calibration is performed using the interactive script `calibration.R`, which contains detailed step-by-step instructions. For each calibration step, one or multiple figures and corresponding tables are produced to enable an informed decision on the parameters optimal for the given dataset.
+
+The script requires the file `blast.tsv` as an input. Optionally, a file specifying for each species a species group can be provided.  
+
+Places in the script where user input is required are highlighted using `INPUT REQUIRED`.
+
+**Adjusting thresholds**
+- Thresholds are always defined as a sequence (seq) of values between a minimum value and maximum value, with the specified step size
+- E.g., "seq(50,100,1)" creates thresholds from 50 to 100 in steps of 1
+- Thresholds can be adjusted for each variable as desired by changing the minimum, maximum, or step size
+
+## 1. Alignment filtering thresholds
+In step 1, the script explores the impacts of different filtering thresholds for the following alignment variables, assessing each variable independently:
+- Minimum alignment similarity
+- Minimum alignment length
+- Maximum alignment gap openings
+- Maximum alignment mismatches
+- Maximum E-value
+- Minimum Bit-score  
+
+Based on the figures produced, the optimal thresholds for the dataset need to be specified for each variable.  
+Guidelines:
+- To decide on which alignment filtering thresholds are optimal, we recommend balancing accuracy with retrievability.
+- Keep in mind that stricter filtering thresholds often lead to higher accuracy but lower retrievability.
+- As a default, thresholds established in the main manuscript across rattans and mahoganies are specified.
+
+**Example:**  
+The below figure shows the impact of increasing minimum thresholds for alignment length on accuracy and retrievability.  
+Accuracy (solid line) initially slightly increases at a threshold of 100 bp, but decreases again at higher thresholds.
+Retrievability (dashed line) remains initially initially at maximum until 800 bp, and decreases at higher thresholds.  
+Overall, a threshold of 100 bp is selected as optimal because it optimises accuracy whilst maintaining maximum retrievability.
+![1_alignment_length](https://github.com/user-attachments/assets/d7815f38-8bea-44a4-80b9-21d1a020c7d6)
+
+## 2. Gene performance
+ 
+
+
+
+
+
+
+
+
