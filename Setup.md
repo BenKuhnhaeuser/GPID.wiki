@@ -41,13 +41,3 @@ Install BLAST and R:
 
 Install R packages:  
 `conda install r-optparse=1.7.5 r-dplyr=1.1.4 r-tidyr=1.3.1 r-strex=2.0.1 r-withr=3.0.2 r-ggplot2=4.0.0 r-rcolorbrewer=1.1_3 r-ggtext=0.1.2`
-
-## Run pipeline
-Once you have downloaded the GitHub repository and installed the dependencies, you can run the GPID pipeline as follows:  
-1. Activate conda environment:  
-`conda activate gpid`  
-2. Run GPID pipeline:  
-`bash gpid.sh --input <file> [--performance <file>] [--thresholds <file>] [--confidence <file>] [--grouping <file>]`  
-  
-When you are done, deactivate the conda environment again using:  
-`conda deactivate`
