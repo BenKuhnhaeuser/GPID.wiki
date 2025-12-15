@@ -105,7 +105,7 @@ This file is automatically produced during [Method calibration](https://github.c
 - First column contains gene name, exactly as in the test and reference samples, e.g. `Gene1`
 - Second column contains gene performance as a percentage, e.g. `58.82`
   
-### Example gene performance file
+### Example performance file
 File `calibration_gene_performance.csv`:
   
 |gene|performance|
@@ -114,6 +114,7 @@ File `calibration_gene_performance.csv`:
 |Gene2|45.16|
 |Gene3|62.96|
   
+
 ## Filtering thresholds `-t` / `--thresholds`  
 File containing thresholds for gene performance, alignment filtering and parliament size.  
 This file is automatically produced during [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration), with the file name `calibration_filtering_thresholds.csv`.
@@ -123,7 +124,7 @@ This file is automatically produced during [Method calibration](https://github.c
 - First row contains variable names
 - Second row contains variable thresholds
   
-### Example filtering thresholds file
+### Example thresholds file
 File `calibration_filtering_thresholds.csv`:
     
 |simimilarity|length|gap|mismatch|evalue|bitscore|gene_performance|parliament_size|
@@ -143,7 +144,7 @@ This file is automatically produced during [Method calibration](https://github.c
   - `close`: correct identification to species group
   - `wrong`: incorrect identification to both species and species group
 
-### Example confidence support file
+### Example confidence file
 File `calibration_confidence_support.csv`:  
 
 |support|correct|close|wrong|
@@ -153,6 +154,29 @@ File `calibration_confidence_support.csv`:
 |(40,60]|82.14|17.86|0|
 |(60,80]|100|0|0|
 |(80,100]|100|0|0|
+  
+
+## Species groups `-g` / `--grouping` (optional)
+File specifying for each species to which user-defined group of closely species it belongs, such as species complex or genus.
+
+**Requirements:**  
+- Comma-separated `.csv` file
+- Each row corresponds to a reference species and the corresponding species group
+- First column contains genus and species name
+  - Use underscores `_` as separator
+  - Spelling needs to be exactly as for the reference species
+- Second column contains name of species group
+
+### Example species group file
+File `species_groups.csv`:  
+  
+|genus_species|species_group|
+|-|-|
+|Entandrophragma_angolense|Group_A|
+|Entandrophragma_congoense|Group_A|
+|Entandrophragma_bussei|Group_B|
+|Entandrophragma_candollei|Group_B|
+|Entandrophragma_delevoyi|Group_B|
 
 
 
