@@ -7,17 +7,11 @@ For details on the following topics, please visit the dedicated wiki pages:
 - [Interpretation of results](https://github.com/BenKuhnhaeuser/GPID/wiki/Interpretation)
 - [Tutorial](https://github.com/BenKuhnhaeuser/GPID/wiki/Tutorial)
 
-# Overview
-GPID is a pipeline for multi-gene DNA barcoding.  
-
-Starting from a set of multipe genes for a sample of unknown identity, the pipeline implements several filtering and calibration steps to provide a species-level identification. The identification explictly takes conflicting identifications between different genes into account and is combined with a confidence estimate of the identification.  
-
-For optimal results, method calibration using the provided companion script and test samples of known identity is recommended.  
-
 ## Inputs
 - A set of multipe genes for a sample of unknown identity  
-- Reference data set containing the same genes for the lineage of interest  
-- Optional: calibration files to optimise pipeline performance  
+- A reference data set containing the same genes for the lineage of interest  
+- Calibration files to set pipeline parameters  
+- Optional: Classification files that specifies user-defined groups of closely related species  
 
 ## Key pipeline steps
 1. Select genes with performance of species identification above user-defined threshold
@@ -30,7 +24,7 @@ For optimal results, method calibration using the provided companion script and 
 <img width="500" alt="GeneParliamentID pipeline" src="https://github.com/user-attachments/assets/7b5f089e-7c95-43a4-9bc3-fb5f7afa9ed1" />
 
 ## Outputs
-The pipeline produces three outputs
+The pipeline produces three outputs.  
 Example outputs of a test sample of a tropical mahogany timber sample. 
 ### Table of the Gene Parliament 
 
@@ -58,12 +52,12 @@ Includes data check and confidence estimate. The data check is a test whether th
 
 
 ## Method calibration
-To identify the optimal pipeline parameters for a given lineage, we strongly recommend conducting method calibration using the provided script. **Method calibration also requires a set of test samples of known identity.** The calibration script helps you to select the optimal parameters that balance accuracy of identification against retrievability of samples. 
+To identify the optimal pipeline parameters for a given lineage, we strongly recommend conducting [method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration) using the provided script. **Method calibration also requires a set of test samples of known identity.** The calibration script helps you to select the optimal parameters that balance accuracy of identification against retrievability of samples. 
 
 Method calibration includes the following steps:
 1. Select the optimal alignment filtering thresholds
 2. Calculate gene performance (percentage of correct identifications) following application of optimal alignment filters
-3. Select optimal gene performance thresholds
-4. Select threshold for minimum parliament size 
+3. Select optimal gene performance threshold
+4. Select minimum parliament size threshold 
 5. Estimate confidence of identification depending on the percentage of genes supporting the top identification
 
