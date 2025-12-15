@@ -18,7 +18,8 @@ Calibration files to set pipeline parameters:
 
   
 ## Test sample `-s` / `--sample`
-Directory containing multiple unaligned genes for the sample to be identified. Gene sequences can be retrieved from raw sequence data for example using [HybPiper](https://github.com/mossmatters/HybPiper) or [CAPTUS](https://github.com/edgardomortiz/Captus).     
+Directory containing multiple unaligned genes for the sample to be identified.  
+Gene sequences can be retrieved, for example, from raw targeted sequence capture data using [HybPiper](https://github.com/mossmatters/HybPiper) or [CAPTUS](https://github.com/edgardomortiz/Captus).     
   
 **Requirements:**  
 - Gene sequences need to be unaligned and in `.FNA` format
@@ -46,7 +47,8 @@ GCGGCCAAATTAGAGAAGATTTTTGCAAGACCGTTTATTGGAGCAATGGATGGTCATAGA
 ```
 
 ## Reference dataset `-r` / `--reference`
-Directory containing gene sequences for representative samples of the lineage of interest.     
+Directory containing gene sequences for representative samples of the lineage of interest.  
+Gene sequences can be retrieved, for example, from raw targeted sequence capture data using [HybPiper](https://github.com/mossmatters/HybPiper) or [CAPTUS](https://github.com/edgardomortiz/Captus).  
   
 **Requirements:**  
 - Gene sequences need to be unaligned and in `.FNA` format
@@ -96,14 +98,13 @@ TCAACTCTAGCTCTGATTAACAGTTCCGGCACATTGGTTTCTGTACAAAAGGCAATTGCT
 
 ## Gene performance `-p` / `--performance`
 File detailing gene performance, i.e. the percentage of correctly identified test samples, for all genes that were retrieved.  
+This file is automatically produced during [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration), with the file name `calibration_gene_performance.csv`. 
 
 **Requirements:**  
 - Comma-separated `.csv` file
 - First column contains gene name, exactly as in the test and reference samples, e.g. `Gene1`
 - Second column contains gene performance as a percentage, e.g. `58.82`
   
-This file is automatically produced during [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration).
-
 ### Example gene performance file
 File `calibration_gene_performance.csv`:
   
@@ -112,6 +113,23 @@ File `calibration_gene_performance.csv`:
 |Gene1|88.89|
 |Gene2|45.16|
 |Gene3|62.96|
+  
+## Filtering thresholds `-t` / `--thresholds`  
+File containing thresholds for gene performance, alignment filtering and parliament size.  
+This file is automatically produced during [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration), with the file name `calibration_filtering_thresholds.csv`.
+  
+**Requirements:**  
+- Comma-separated `.csv` file
+- First row contains the variable names
+- Second row contains variable thresholds
+  
+### Example filtering thresholds file
+File `calibration_filtering_thresholds.csv`:
+    
+|simimilarity|length|gap|mismatch|evalue|bitscore|gene_performance|parliament_size|
+|-|-|-|-|-|-|-|-|
+|98|100|1|5|1e-60|200|30|10|
+
 
 
 
