@@ -53,7 +53,7 @@ Example file `Sample_1_gpid.pdf`:
 There are three commonly encountered scenarios of identification using GeneParliamentID:
 1. One single identification supported by most genes
 2. Multiple competing identifications with similar support
-3. Insufficient data
+3. Identification not possible due to insufficient data
 
 ##  1. One single identification supported by most genes
 Characteristics:
@@ -62,13 +62,61 @@ Characteristics:
 
 **Simplified example:**
   
-| Identification | Support (%) | Support (count) | Parliament size (count) | Data check | ID correct (%) | ID close (%) |ID wrong (%)| 
-| --- | --- | --- | --- | --- | --- | --- | --- | 
-| *Species V* | 51.46 | 194 | 377 | PASS | 97 | 3 | 0 |
-| *Species C* | 12.47 | 47 |
-| *Species R* | 9.28 | 35 |
-| *Species M* | 2.65 | 10 |
-| *Species D* | 1.86 | 7 |
+| Identification | Species Group | Support (%) | Support (count) | Parliament size (count) | Data check | ID correct (%) | ID close (%) |ID wrong (%)| 
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | 
+| *Species V* | Group D | 51.46 | 194 | 377 | PASS | 97 | 3 | 0 |
+| *Species C* | Group D | 12.47 | 47 | 377 | PASS |
+| *Species R* | Group Y | 9.28 | 35 | 377 | PASS |
+| *Species M* | Group A | 2.65 | 10 | 377 | PASS |
+| *Species D* | Group E | 1.86 | 7 | 377 | PASS |
 
-**Interpretation:**
-The identification as *Species V* is supported by 51.46% of the Gene Parliament, i.e. 194 genes. The next most supported identification, *Species C*
+**Interpretation:**  
+The identification as *Species V* is supported by 194 genes (51.46%), more than four times as many genes than the second-most supported identification *Species C* (47 genes / 12.47%). *Species V* is therefore supported by a clear majority of genes.  
+  
+The data check indicates that the threshold for minimum parliament size has been passed, indicating that there is sufficient data for a reliable identification.  
+
+Based on the results of method calibration using test samples and the percentage of genes supporting the identification, the probability for the top identification to be correct to species level is estimated to be 97%, and to species Group D a further 3% (100% total). The probability of the identification to be neither correct to species nor to species group is 0%.
+
+
+## 2. Multiple competing identifications with similar support
+Characteristics:
+- The support for the top identification is similar to the next-most supported identifications
+- Data check passed 
+
+**Simplified example:**
+  
+| Identification | Species Group | Support (%) | Support (count) | Parliament size (count) | Data check | ID correct (%) | ID close (%) |ID wrong (%)| 
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | 
+| *Species H* | Group C |15.71 | 55 | 350 | PASS | 36 | 61 | 3 |
+| *Species Q* | Group C |14.57 | 51 | 350 | PASS |
+| *Species B* | Group C |11.71 | 41 | 350 | PASS |
+| *Species F* | Group D |5.14 | 18 | 350 | PASS |
+| *Species I* | Group A |4.29 | 15 | 350 | PASS |
+
+**Interpretation:**  
+The identification as *Species H* is supported by 55 genes (15.71%), only marginally more than the second-most supported identification *Species Q* (51 genes / 14.57%), and *Species B* (41 genes / 11.71%). All three species, which also belong to the same species group, Group C, are therefore plausible identifications. Other identifications have substantially lower support and can thus be disregarded.  
+  
+The data check indicates that the threshold for minimum parliament size has been passed, indicating that there is sufficient data for a reliable identification.  
+  
+Based on the results of method calibration using test samples and the percentage of genes supporting the identification, the probability for the top identification to be correct is estimated to be 36%, but the identification to species Group C is is estimated to be correct at a further 61% (97% total). The probability of the identification to be neither correct to species nor to species group is 3%.
+
+## 3. Identification not possible due to insufficient data
+Characteristics:
+- Different identifications supported only by very few genes
+- Data check failed 
+
+**Simplified example:**
+  
+| Identification | Species Group | Support (%) | Support (count) | Parliament size (count) | Data check | ID correct (%) | ID close (%) |ID wrong (%)| 
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | 
+| *Species C* | Group K | 50 | 2 | 4 | FAIL | NA | NA | NA |
+| *Species Z* | Group M | 25 | 1 | 4 | FAIL |
+| *Species P* | Group R | 25 | 1 | 4 | FAIL |
+
+
+**Interpretation:**  
+The identification as *Species C* is supported by 2 genes (50%), twice as many as the other identifications *Species Z* and *Species P* (1 gene / 25% each).  
+  
+However, the data check indicates that the threshold for minimum parliament size has not been passed, indicating that there is insufficient data for a reliable identification.  
+  
+Because the data check has been failed, no confidence estimates for the top identification are provided.
