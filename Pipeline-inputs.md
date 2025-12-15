@@ -120,7 +120,7 @@ This file is automatically produced during [Method calibration](https://github.c
   
 **Requirements:**  
 - Comma-separated `.csv` file
-- First row contains the variable names
+- First row contains variable names
 - Second row contains variable thresholds
   
 ### Example filtering thresholds file
@@ -129,6 +129,38 @@ File `calibration_filtering_thresholds.csv`:
 |simimilarity|length|gap|mismatch|evalue|bitscore|gene_performance|parliament_size|
 |-|-|-|-|-|-|-|-|
 |98|100|1|5|1e-60|200|30|10|
+
+
+## Confidence estimates `-c` / `--confidence`
+File containing confidence estimates depending on the percentage of genes supporting the identification.  
+This file is automatically produced during [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration), with the file name `calibration_confidence_support.csv`.
+  
+**Requirements:**  
+- Comma-separated `.csv` file
+- First column contains the range of percentage of support
+- Columns two to four contain the probability of the identification being `correct`, `close` or `wrong` for this range
+  - `correct`: correct identification to species
+  - `close`: correct identification to species group
+  - `wrong`: incorrect identification to both species and species group
+
+### Example confidence support file
+File `calibration_confidence_support.csv`:  
+
+|support|correct|close|wrong|
+|-------|-------|-----|-----|
+|[0,20]|0|0|100|
+|(20,40]|78.57|21.43|0|
+|(40,60]|82.14|17.86|0|
+|(60,80]|100|0|0|
+|(80,100]|100|0|0|
+
+
+
+
+
+
+
+
 
 
 
