@@ -26,44 +26,9 @@ For detailed instructions, see [Pipeline parameters](https://github.com/BenKuhnh
 <img width="500" alt="GeneParliamentID pipeline" src="https://github.com/user-attachments/assets/7b5f089e-7c95-43a4-9bc3-fb5f7afa9ed1" />
 
 ## Outputs
-The pipeline produces three output files:  
-- Table of Gene Parliament
-- Visualisation of Gene Parliament
-- Table of top identification  
+The GeneParliamentID pipeline summarises all individual gene identifications in a **Gene Parliament**, which represents the percentage of genes supporting all competing identifications. The Gene Parliament is presented both as a table `<Sample>_gpid.csv` and as a figure `<Sample>_gpid.pdf`.
   
-For interpretation of these outputs, see [Interpretation of results](https://github.com/BenKuhnhaeuser/GPID/wiki/Interpretation).  
-  
-Example outputs of identification of a mahogany timber sample are given below.  
- 
-### Table of the Gene Parliament 
-File `<Sample1>_gpid.csv`:  
-  
-| Rank | Identification | Species Group | Support (%) | Support (count) |
-|------|----------------|---------------|-------------|-----------------|
-|1|*Entandrophragma angolense*|*Entandrophragma*|75.82|138|
-|2|*Entandrophragma excelsum*|*Entandrophragma*|16.48|30|
-|3|*Entandrophragma delevoyi*|*Entandrophragma*|3.85|7|
-|4|*Entandrophragma congoense*|*Entandrophragma*|2.75|5
-|5|*Khaya ivorensis*|*Khaya*|0.55|1|
-|5|*Swietenia humilis*|*Swietenia*|0.55|1|
-
-### Visualisation of the Gene Parliament
-File `<Sample1>_gpid.pdf`:  
-  
-<img width="800" alt="Entandrophragma_angolense_CQL_EA9_geneparliament" src="https://github.com/user-attachments/assets/55f1da3a-6ba0-4b60-b796-15fea08508d1" />
-
-### Table of top identification
-The top identification is the species supported by the largest proportion of genes in the Gene Parliament. The table includes a data check and confidence estimate. The data check is a test whether the user-definied minimum parliament size is met. The confidence estimate is based on the support for the top identification and method calibration using a set of test samples.    
-- Probability correct: correct identification to species
-- Probability close: correct identification to user-defined species group
-- Probability wrong: incorrect identification 
-
-File `<Sample1>_topid.csv`:  
-  
-|Rank|Identification|Species Group|Support (%)|Support (count)|Parliament size (count)|Data check|Probabilty correct (%)|Probability close (%)|Probability wrong (%)| 
-|----|--------------|-------------|-----------|---------------|-----------------------|----------|------------------|-----------------|-----------------|
-|1|*Entandrophragma angolense*|*Entandrophragma*|75.82|138|182|PASS|100|0|0|
-
+For interpretation of these outputs, see [Interpretation](https://github.com/BenKuhnhaeuser/GPID/wiki/Interpretation).  
 
 ## Method calibration
 To identify the optimal pipeline parameters for a given lineage, we strongly recommend conducting [method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration) using the provided script. **Method calibration also requires a set of test samples of known identity.** The calibration script helps you to select the optimal parameters that balance accuracy of identification against retrievability of samples. 
