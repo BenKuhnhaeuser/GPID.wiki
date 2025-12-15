@@ -174,11 +174,13 @@ for gene in `cat $genelist`; do
 ```
 
 # Method calibration
-Method calibration is performed using the interactive script `calibration.R`, which contains detailed step-by-step instructions. For each calibration step, one or multiple figures and corresponding tables are produced to enable an informed decision on the parameters optimal for the given dataset.
+Method calibration is performed using the interactive script `calibration.R`, which contains detailed step-by-step instructions. For each calibration step, one or multiple figures and corresponding tables are produced to enable an informed decision on the parameters optimal for the given dataset.  
+  
+After each calibration step, the optimal thresholds need to be **manually specified**. This optimal threshold is then fixed for the remaining calibration steps. For example, once optimal alignment filtering thresholds have been specified, these thresholds are then applied to all subsequence calibration steps.  
 
 The script requires the file `blast.tsv` as an input. Optionally, a file specifying for each species a species group can be provided.  
 
-Places in the script where user input is required are highlighted using `INPUT REQUIRED`.
+Places in the script where user input is required are highlighted using `INPUT REQUIRED`, the remaining script should note be changed.
 
 **Adjusting thresholds**
 - Thresholds are always defined as a sequence (seq) of values between a minimum value and maximum value, with the specified step size
@@ -205,15 +207,36 @@ The below figure shows the impact of increasing minimum thresholds for alignment
 Accuracy (solid line) initially slightly increases at a threshold of 100 bp, but decreases again at higher thresholds.
 Retrievability (dashed line) remains initially initially at maximum until 800 bp, and decreases at higher thresholds.  
 Overall, a threshold of 100 bp is selected as optimal because it optimises accuracy whilst maintaining maximum retrievability.
-![1_alignment_length](https://github.com/user-attachments/assets/d7815f38-8bea-44a4-80b9-21d1a020c7d6)
+<img width="800" alt="Alignment length filtering" src="https://github.com/user-attachments/assets/d7815f38-8bea-44a4-80b9-21d1a020c7d6" />
+  
+## 2. Gene performance threshold
+This step first calculates gene performance for each gene, i.e. the percentage of samples correctly identified to species.  
+Second, the script explores the impact of different minimum thresholds of gene performance on overall accuracy of identification and retrievability.  
+  
+Based on the outputs produced, the optimal gene performance threshold for the dataset needs to be specified.
 
-## 2. Gene performance
- 
+## 3. Parliament size threshold
+This step assesses the impact of different minimum thresholds of parliament size, i.e. the number of genes in the Gene Parliament, on overall accuracy of identification and retrievability.  
 
+Based on the outputs produced, the optimal parliament size threshold for the dataset needs to be specified.
 
+## 4. Estimate confidence in top identification
+This step estimates confidence in the top identification for each test sample, i.e. the identification with the highest support in the Gene Parliament.  
 
+First, the top identification for each sample is retrieved.  
+Second, the top identifications are assigned to "bins" depending on the percentage of genes supporting the top identification, and for each bin a confidence estimate (percentage of correct, close and wrong identifications) is calculated.
+- The range of support is first divided into n equal-sized bins
+- The top identifications are assigned to bins depending on the percentage of genes supporting the identification
+- For each bin, the percentage of correct, close and wrong identifications is estimated, and the number of samples assigned to the bin is calculated  
+By default, confidence estimates are produced for between 1 and 10 bins (the number of bins can be adjusted freely). For example, if the number of bins is set to 5, five categories of 0-20%, >20-40%, >40-60%, >60-80% and >80-100% are created. A top identification supported by 37% of genes would be assigned the category ">20-40%".
 
+For each number of bins, a plot showing support for each bin is produced. Based on these results, the optimal number of bins into which support should be divided to calculate support needs to be specified.
+- To make this decision, compare the plots produced for different numbers of bins
+- Note that there is a trade-off between too few bins, where you lose resolution, and too many bins, which may be unrepresentative due to low number of samples
 
-
+**Example:**  
+<img width="400" alt="Confidence_3_bins" src="https://github.com/user-attachments/assets/9da11250-2b52-475c-acbc-67f89e49204b" /> 
+<img width="400" alt="Confidence_5_bins" src="https://github.com/user-attachments/assets/7f02ec2d-a805-41d3-84fd-dbf49cd6407d" /> 
+<img width="400" alt="Confidence_7_bins" src="https://github.com/user-attachments/assets/c5527395-5173-4f49-9d12-639a515ee2df" /> 
 
 
