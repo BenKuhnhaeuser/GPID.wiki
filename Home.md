@@ -11,7 +11,9 @@ For details on the following topics, please visit the dedicated wiki pages:
 - A set of multipe genes for a sample of unknown identity  
 - A reference data set containing the same genes for the lineage of interest  
 - Calibration files to set pipeline parameters  
-- Optional: Classification files that specifies user-defined groups of closely related species  
+- Optional: Classification file that specifies user-defined groups of closely related species  
+  
+For detailed instructions, see [Pipeline inputs](https://github.com/BenKuhnhaeuser/GPID/wiki/Pipeline-inputs).
 
 ## Key pipeline steps
 1. Select genes with performance of species identification above user-defined threshold
@@ -24,8 +26,15 @@ For details on the following topics, please visit the dedicated wiki pages:
 <img width="500" alt="GeneParliamentID pipeline" src="https://github.com/user-attachments/assets/7b5f089e-7c95-43a4-9bc3-fb5f7afa9ed1" />
 
 ## Outputs
-The pipeline produces three outputs.  
-Example outputs of a test sample of a tropical mahogany timber sample. 
+The pipeline produces three outputs:  
+- Table of Gene Parliament
+- Visualisation of Gene Parliament
+- Table of top identification  
+  
+For interpretation of each output file, see [Interpretation of results](https://github.com/BenKuhnhaeuser/GPID/wiki/Interpretation).  
+  
+Example outputs of identification of a mahogany timber sample are given below.  
+ 
 ### Table of the Gene Parliament 
 
 | Rank | Identification | Species Group | Support (%) | Support (count) |
