@@ -1,8 +1,8 @@
-Welcome to the *GeneParliamentID* wiki! This page offers a broad overview of the GeneParliamentID (GPID) pipeline. 
+Welcome to the *GeneParliamentID* wiki! This page offers a broad overview of the GeneParliamentID (GPID) pipeline.  
+  
 For details on the following topics, please visit the dedicated wiki pages:
 - [Setup](https://github.com/BenKuhnhaeuser/GPID/wiki/Setup)
-- [Pipeline inputs](https://github.com/BenKuhnhaeuser/GPID/wiki/Pipeline-inputs)
-- [Building a reference dataset](https://github.com/BenKuhnhaeuser/GPID/wiki/Reference-dataset)  
+- [Pipeline parameters](https://github.com/BenKuhnhaeuser/GPID/wiki/Pipeline-parameters)
 - [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration)
 - [Interpretation of results](https://github.com/BenKuhnhaeuser/GPID/wiki/Interpretation)
 - [Tutorial](https://github.com/BenKuhnhaeuser/GPID/wiki/Tutorial)
@@ -13,7 +13,7 @@ For details on the following topics, please visit the dedicated wiki pages:
 - Calibration files to set pipeline parameters  
 - Optional: Classification file that specifies user-defined groups of closely related species  
   
-For detailed instructions, see [Pipeline inputs](https://github.com/BenKuhnhaeuser/GPID/wiki/Pipeline-inputs).
+For detailed instructions, see [Pipeline parameters](https://github.com/BenKuhnhaeuser/GPID/wiki/Pipeline-parameters).
 
 ## Key pipeline steps
 1. Select genes with performance of species identification above user-defined threshold
