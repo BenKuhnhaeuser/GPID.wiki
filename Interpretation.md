@@ -6,7 +6,7 @@ The GeneParliamentID pipeline summarises all individual gene identifications in 
 ## Gene Parliament table
 Example file `Sample_1_gpid.csv`:  
   
-| Sample | Rank | Identification | Species Group | Support (%) | Support (count) |Parliament size (count)| Data check | ID correct (%) | ID close (%) |ID wrong (%)| 
+| Sample | Rank | Identification | Species Group | Support (%) | Support (count) | Parliament size (count) | Data check | ID correct (%) | ID close (%) |ID wrong (%)| 
 |------|----------------|---------------|-------------|-----------------|-----------------------|----------|--------------|------------|------------|-|
 |Sample_1|1|*Species G*|Group B|75.82|138|182|PASS|100|0|0|
 |Sample_1|2|*Species T*|Group B|16.48|30|182|PASS|
@@ -27,7 +27,7 @@ Example file `Sample_1_gpid.csv`:
   - `PASS` if the threshold is met 
   - `FAIL` if the threshold is not met, i.e. if there is insufficent data for reliable identification. The fields `ID correct (%)`, `ID close (%)` and `ID wrong (%)` display `NA` in this case.  
   
-The identification supported by most genes is the **top identification**. For the top identification only, the following additional variables are given based on the percentage of genes supporting the top identification and the confidence calibration file (see [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration#4-estimate-confidence-in-identification)):
+The identification supported by most genes is the **top identification**. For the top identification only, the probabilities of the identification being `correct`, `close` or `wrong` are given based on the percentage of genes supporting the identification, which was established using a test dataset (see [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration#4-estimate-confidence-in-identification)):
 - `ID correct (%)`: Probability that the top identification is `correct`, i.e. correct to species level
 - `ID close (%)`: Probability that the top identification is `close`, i.e. correct to species group (if provided)
 - `ID wrong (%)`: Probability that the top identification is `wrong`, i.e. neither correct to species nor to species group
@@ -49,6 +49,26 @@ Example file `Sample_1_gpid.pdf`:
   - Percentage of genes supporting identification
 - The parliament size, i.e. the number of genes in the Gene Parliament, is displayed on top of the plot
 
+# Identification scenarios
+There are three commonly encountered scenarios of identification using GeneParliamentID:
+1. One single identification supported by most genes
+2. Multiple competing identifications with similar support
+3. Insufficient data
 
+##  1. One single identification supported by most genes
+Characteristics:
+- A clear majority of genes supports one single identification
+- Data check passed  
 
+**Simplified example:**
+  
+| Identification | Support (%) | Support (count) | Parliament size (count) | Data check | ID correct (%) | ID close (%) |ID wrong (%)| 
+| --- | --- | --- | --- | --- | --- | --- | --- | 
+| *Species V* | 51.46 | 194 | 377 | PASS | 97 | 3 | 0 |
+| *Species C* | 12.47 | 47 |
+| *Species R* | 9.28 | 35 |
+| *Species M* | 2.65 | 10 |
+| *Species D* | 1.86 | 7 |
 
+**Interpretation:**
+The identification as *Species V* is supported by 51.46% of the Gene Parliament, i.e. 194 genes. The next most supported identification, *Species C*
