@@ -156,7 +156,7 @@ File `calibration_confidence_support.csv`:
 |(80,100]|100|0|0|
   
 
-## Species groups `-g` / `--grouping` (optional)
+## Species groups `-g` / `--groups` (optional)
 File specifying for each species to which user-defined group of closely species it belongs, such as species complex or genus.
 
 **Requirements:**  
