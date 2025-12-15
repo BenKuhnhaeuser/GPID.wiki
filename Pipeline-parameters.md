@@ -26,7 +26,7 @@ Gene sequences can be retrieved, for example, from raw targeted sequence capture
 - Gene names need to match the gene names in the reference dataset.  
 - Sample names in each file need to be identical.  
 
-### Example contents of test sample directory   
+**Example contents of test sample directory**   
 Gene1.FNA:
 ```
 >Sample1
@@ -56,7 +56,7 @@ Gene sequences can be retrieved, for example, from raw targeted sequence capture
 - Each reference sample name needs to start with genus and species name `<Genus>_<species>`, followed by a unique identifier for the sample.
 - Use underscores `_` as separators in the reference sample names
 
-### Example contents of reference directory   
+**Example contents of reference directory**   
 Gene1.FNA:
 ```
 >Entandrophragma_angolense_CQL_22
@@ -105,7 +105,7 @@ This file is automatically produced during [Method calibration](https://github.c
 - First column contains gene name, exactly as in the test and reference samples, e.g. `Gene1`
 - Second column contains gene performance as a percentage, e.g. `58.82`
   
-### Example performance file
+**Example performance file**  
 File `calibration_gene_performance.csv`:
   
 |gene|performance|
@@ -124,7 +124,7 @@ This file is automatically produced during [Method calibration](https://github.c
 - First row contains variable names
 - Second row contains variable thresholds
   
-### Example thresholds file
+**Example thresholds file**  
 File `calibration_filtering_thresholds.csv`:
     
 |simimilarity|length|gap|mismatch|evalue|bitscore|gene_performance|parliament_size|
@@ -144,7 +144,7 @@ This file is automatically produced during [Method calibration](https://github.c
   - `close`: correct identification to species group
   - `wrong`: incorrect identification to both species and species group
 
-### Example confidence file
+**Example confidence file**  
 File `calibration_confidence_support.csv`:  
 
 |support|correct|close|wrong|
@@ -167,7 +167,7 @@ File specifying for each species to which user-defined group of closely species 
   - Spelling needs to be exactly as for the reference species
 - Second column contains name of species group
 
-### Example species group file
+**Example species group file**  
 File `species_groups.csv`:  
   
 |genus_species|species_group|
