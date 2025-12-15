@@ -22,10 +22,10 @@ Directory containing multiple unaligned genes for the sample to be identified. G
   
 **Requirements:**  
 - Gene sequences need to be unaligned and in `.FNA` format
-- The gene names of the test sample need to match the gene names in the reference database.  
-- The sample names in each file need to be identical.  
+- Gene names need to match the gene names in the reference dataset.  
+- Sample names in each file need to be identical.  
 
-### Example 
+### Example contents of test sample directory   
 Gene1.FNA:
 ```
 >Sample1
@@ -37,10 +37,6 @@ Gene2.FNA:
 ```
 >Sample1
 AAAACAAAGCAGCCCGATATTGTAAAAGCAGGTGACCCGGTTCTGCATGAACCGGCAGGA
-GAAGTTAACCCGGATGAAATCGGGTCGGAGAGGATACAGAAGATTATCGATGACATGGTT
-GAAGTTATGAGGTCAGCTCCTGGTGTGGGGCTTGCTGCTCCTCAGATTGGAATCCCTTTA
-CCACTAAATAATCTCCCAGAGACAAAAGATGGTTATTCCCTTTTACTTTTTTGGTATTAC
-GAGGAATGCCTGAAGCAGAGGTATGAACGTTTTGTTTTGGCACTTGAGGAAGCATCAAGA
 ```
 Gene3.FNA:  
 ```
@@ -49,4 +45,74 @@ AATTACGACCCGAATCTTAGACCGCAAGAGAAGGCGGTGGAGTATGTGCGGGCTCTTACT
 GCGGCCAAATTAGAGAAGATTTTTGCAAGACCGTTTATTGGAGCAATGGATGGTCATAGA
 ```
 
+## Reference dataset `-r` / `--reference`
+Directory containing gene sequences for representative samples of the lineage of interest.     
   
+**Requirements:**  
+- Gene sequences need to be unaligned and in `.FNA` format
+- Sample names in each file need to be identical.  
+- Each reference sample name needs to start with genus and species name `<Genus>_<species>`, followed by a unique identifier for the sample.
+- Use underscores `_` as separators in the reference sample names
+
+### Example contents of reference directory   
+Gene1.FNA:
+```
+>Entandrophragma_angolense_CQL_22
+CTCCCATATAGGGGTGCTTGGTTGTGGGTGGGTTCTGAGATGATTCATTTAATGGAACTT
+CCAAATCCAGATCCCTTAACTGGACGACCGGCACATGGTGGTCGAGATCGTCATACTTGT
+ATTGCGATTCGAGATGTGTCTAAACTCAAAATAATCCTTGATAAAGCAGGTATTCCTTAC
+>Entandrophragma_bussei_CQL_EB42
+CTCCCATATAGGGGTGCTTGGTTGTGGGTGGGTTCTGAGATGATTCATTTAATGGAACTT
+CCAAATCCAGACCCCTTAACTGGACGACCGGCACATGGTGGTCGAGATCGTCATACTTGT
+ATTGCGATTCGAGATGTGTCTAAACTCAAAATAATCCTTGATAAAGCAGGTATTCCTTAC
+>Entandrophragma_candollei_CQL_13
+CTTCCGTATAGGGGTGCTTGGTTGTGGGTGGGTTCTGAGATGATTCATTTAATGGAACTT
+CCAAATCCAGACCCCTTAACGGGACGACCGGCACATGGTGGTCGAGATCGTCATACTTGT
+ATTGCGATTCGAGATGTGTCTAAACTGAAAATAATCCTTGACAAAGCAGGTGTTCCTTAC
+```  
+
+Gene2.FNA:  
+```
+>Entandrophragma_angolense_CQL_22
+GTTGGGGATCTACACGGAGACCTTGATCAAGCGAGATGTGCACTTGAGATTGCTGGTGTC
+>Entandrophragma_bussei_CQL_EB42
+GTTGGGGATCTACACGGAGACCTTGATCAAGCGAGATGTGCACTTGAGATTGCTGGTGTC
+>Entandrophragma_candollei_CQL_13
+GCTGGGGATCTACATGGAGACCTTGATCAAGCAAGATGTGCACTTGAGATTGCTGGTGTC
+```  
+
+Gene3.FNA:  
+```
+>Entandrophragma_angolense_CQL_22
+GAATCTCAAGGATTAACATCTCGACGATTGTGTCTTACATGTATATGTTCAACTCTAGCT
+CTGATTAACAGTTCCGGCACGTTGGTTTCTGTACAAAAGGCAATTGCTTTGGAAGGAAAA
+>Entandrophragma_bussei_CQL_EB42
+GATATGTGTGGTGGTACAGGAAAATGGAAAGCTCTCAACAGAAAACGTGCTAAAGATGTT
+TACGAGTTTACAGAATGTCCAAATTGTTATGGTCGTGGGAAACTTGTGTGTCCGGTTTGC
+>Entandrophragma_candollei_CQL_13
+GAATCTCAGATATCAACATCTCGCCGTTGGTGCCTTACGTGTATACTTACATGTATATGT
+TCAACTCTAGCTCTGATTAACAGTTCCGGCACATTGGTTTCTGTACAAAAGGCAATTGCT
+```  
+
+## Gene performance `-p` / `--performance`
+File detailing gene performance, i.e. the percentage of correctly identified test samples, for all genes that were retrieved.  
+
+**Requirements:**  
+- Comma-separated `.csv` file
+- First column contains gene name, exactly as in the test and reference samples, e.g. `Gene1`
+- Second column contains gene performance as a percentage, e.g. `58.82`
+  
+This file is automatically produced during [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration).
+
+### Example gene performance file
+File `calibration_gene_performance.csv`:
+  
+|gene|performance|
+|----|-----------|
+|Gene1|88.89|
+|Gene2|45.16|
+|Gene3|62.96|
+
+
+
+
