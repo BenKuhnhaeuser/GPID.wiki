@@ -5,7 +5,7 @@ This tutorial will guide you through sample identification using the GeneParliam
 ## Installation
 ### GeneParliamentID scripts
 Options:
-1. Clone the repository (recommended)
+1. Clone the repository (recommended)  
 `git clone https://github.com/BenKuhnhaeuser/GPID.git`  
 This option also downloads all example files and calibration file templates.
 
@@ -24,8 +24,10 @@ Install dependencies in new [conda](https://www.anaconda.com/docs/getting-starte
 ### Download  
 Options:
 1. If you cloned the GitHub repository, the file `example_data.tar.gz` will already be in your repository
+
 2. Using the command line:  
 `wget https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/example_data.tar.gz`
+
 2. Manually by [clicking this link](https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/example_data.tar.gz).  
 
 ### Unzip
