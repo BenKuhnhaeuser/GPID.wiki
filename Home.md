@@ -1,4 +1,4 @@
-Welcome to the *GeneParliamentID* wiki! This page offers a broad overview of the GeneParliamentID (GPID) pipeline.  
+Welcome to the **GeneParliamentID** wiki! This page offers a broad overview of the GeneParliamentID (GPID) pipeline.  
   
 # Wiki contents
 For details on the following topics, please visit the dedicated wiki pages:
@@ -20,4 +20,3 @@ The key steps of the GeneParliamentID pipeline are:
 <img width="500" alt="GeneParliamentID pipeline" src="https://github.com/user-attachments/assets/7b5f089e-7c95-43a4-9bc3-fb5f7afa9ed1" />
 
 For a worked example using test data, see the [Tutorial](https://github.com/BenKuhnhaeuser/GPID/wiki/Tutorial).
-
