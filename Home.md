@@ -1,4 +1,6 @@
-Welcome to the **GeneParliamentID** wiki! This page offers a broad overview of the GeneParliamentID (GPID) pipeline.  
+Welcome to the **GeneParliamentID** wiki!  
+  
+This page provides links to the wiki contents and provides an overview of the GeneParliamentID (GPID) pipeline.  
   
 # Wiki contents
 For details on the following topics, please visit the dedicated wiki pages:
