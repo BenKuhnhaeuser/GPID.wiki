@@ -4,7 +4,7 @@ For details on the following topics, please visit the dedicated wiki pages:
 - [Setup](https://github.com/BenKuhnhaeuser/GPID/wiki/Setup)
 - [Pipeline parameters](https://github.com/BenKuhnhaeuser/GPID/wiki/Pipeline-parameters)
 - [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration)
-- [Interpretation of results](https://github.com/BenKuhnhaeuser/GPID/wiki/Interpretation)
+- [Interpretation](https://github.com/BenKuhnhaeuser/GPID/wiki/Interpretation)
 - [Tutorial](https://github.com/BenKuhnhaeuser/GPID/wiki/Tutorial)
 
 ## Inputs
