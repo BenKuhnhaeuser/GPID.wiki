@@ -139,6 +139,20 @@ File `groups.csv`:
 |Khaya_nyasica|Khaya|
 
 # Running GeneParliamentID
+**Activate conda environment**  
+`conda activate gpid`
+
+**Export path to directory containing GeneParliamentID scripts**  
+`export PATH=$PATH:</path/to/gpid/scripts>`  
+This allows to execute the scripts from any location.  
+  
+Notes:  
+- Change `</path/to/gpid/scripts>` to the actual path on your machine
+- Remember to omit the angle brackets, e.g. $PATH:/path/to/gpid/scripts
+- Do not include the script itself in the path
+- This path will only be valid for the length of your session
+  
+**Run GeneParliamentID**  
 To run the GeneParliamentID pipeline using the example data, execute the following command from the `example_data` directory:  
   
 `bash gpid.sh --sample ./samples/CQL_2/ --reference ./reference/ --performance ./calibration/calibration_gene_performance.csv --thresholds ./calibration/calibration_filtering_thresholds.csv --confidence ./calibration/calibration_confidence_support.csv --groups ./groups/groups.csv`
