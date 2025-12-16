@@ -11,11 +11,11 @@ For details on the following topics, please visit the dedicated wiki pages:
 # Pipeline overview
 The key steps of the GeneParliamentID pipeline are:
 1. Select genes with performance of species identification above user-defined threshold
-2. Align each gene against reference, select top match based on highest Bit-score
+2. **Align each gene** against reference, select top match based on highest Bit-score
 3. Remove low-confidence matches that don't meet the user-defined alignment filtering thresholds
 4. Summarise all remaining identifications to the **Gene Parliament**
 5. Flag the sample as data-deficient if the number of genes (parliament size) is below the user-defined threshold
-6. Select identification with most support as the top identification
+6. Select identification with most support as the **top identification**
 7. Evaluate confidence in the top identification based on the percentage of genes supporting this identification
 <img width="500" alt="GeneParliamentID pipeline" src="https://github.com/user-attachments/assets/7b5f089e-7c95-43a4-9bc3-fb5f7afa9ed1" />
 
