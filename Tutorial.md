@@ -161,3 +161,4 @@ This will geneate two files in the current directory:
 - `CQL_2_gpid.csv`: The Gene Parliament as a table
 - `CQL_2_gpid.pdf`: The Gene Parliament as a plot 
 
+For interpretation of the Gene Parliament results files, see [Interpretation](https://github.com/BenKuhnhaeuser/GPID/wiki/Interpretation).
