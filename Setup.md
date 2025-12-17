@@ -1,18 +1,57 @@
-This page contains instructions to setup the software environment for running the GeneParliamentID (GPID) pipeline.
+This page contains instructions to set up the software environment for running the GeneParliamentID (GPID) pipeline.
 
-## GeneParliamentID repository
-Clone the GeneParliamentID repository from GitHub:  
+## GeneParliamentID scripts
+### Download scripts
+Options:
+1. Clone the repository (recommended)  
 `git clone https://github.com/BenKuhnhaeuser/GPID.git`  
+This option also downloads all example files and calibration file templates.
+
+2. Download the scripts using the command line
+`wget https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/scripts`   
+
+3. Download the scripts manually by [clicking this link](https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/scripts).
+
+This will download a folder `scripts` with the following scripts:
+- `gpid`: The main script
+- `parliament.R`: an R script that is called internally by `gpid`. This script cannot be used on its own.
+- `calibration.R`: the R script for method calibration
   
-This downloads:
-- All scripts
-  - `gpid.sh`: The main script
-  - `parliament.r`: an R script called by `gpid.sh`
-  - `calibration.r`: an R script for method calibration
-- Example data
-  - Test data
-  - Reference databases
-- Calibration file templates with default values
+### Make scripts executable
+First, navigate to the scripts folder.  
+In the scripts folder, make all scripts executable using `chmod +x`:  
+
+`chmod +x gpid parliament.R calibration.R`
+
+### Add `scripts` folder to your `PATH`
+To be able to run the script from anywhere on your machine, you need to add the scripts directory to your `PATH`.  
+There are two options for doing this:  
+  
+**1. Temporary PATH modification**  
+`export PATH=$PATH:/path/to/gpid/scripts`  
+- This adds the directory to the end of your PATH for the current shell session only  
+- Once you close the terminal or start a new shell, this change disappears  
+- You therefore need to run this command each time you open a new terminal
+  
+**2. Permanently add PATH to shell startup file**  
+To do this, you need to put include the same line in your shell startup file (`~/.bashrc`, `~/.zshrc`, etc.):  
+`export PATH=$PATH:/path/to/gpid/scripts`    
+- This startup file is located in your home directory `~/`.
+- Note that this file is often hidden.
+- Use a text editor such as `nano` or `vim` for editing the file.  
+  
+This change only takes effect when you open a new terminal. If you want it to take effect immediately, reload the startup file:  
+`source ~/.bashrc` or `source ~/.zshrc`
+
+### Verify that scripts can be executed
+To verify that the scripts can now be executed, run:  
+`gpid`  
+
+This should results in the following message:  
+```
+Usage: gpid -i <sample directory> -r <reference directory> -g <gene performance file> -t <thresholds file> -c <confidence support file> [-s <species groups file>]
+```
+
 
 ## Dependencies
 ### List of dependencies
