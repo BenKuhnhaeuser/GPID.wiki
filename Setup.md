@@ -7,7 +7,7 @@ Options:
 `git clone https://github.com/BenKuhnhaeuser/GPID.git`  
 This option also downloads all example files and calibration file templates.
 
-2. Download the scripts using the command line
+2. Download the scripts using the command line  
 `wget https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/scripts`   
 
 3. Download the scripts manually by [clicking this link](https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/scripts).
@@ -44,7 +44,7 @@ This change only takes effect when you open a new terminal. If you want it to ta
 `source ~/.bashrc` or `source ~/.zshrc`
 
 ### Verify that scripts can be executed
-To verify that the scripts can now be executed, run:  
+To verify that the scripts can now be executed, run from any location:  
 `gpid`  
 
 This should results in the following message:  
