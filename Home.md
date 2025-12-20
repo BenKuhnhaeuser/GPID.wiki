@@ -6,8 +6,8 @@ This page provides links to the wiki contents and provides an overview of the Ge
 For details on the following topics, please visit the dedicated wiki pages:
 - [Setup](https://github.com/BenKuhnhaeuser/GPID/wiki/Setup)
 - [Pipeline parameters](https://github.com/BenKuhnhaeuser/GPID/wiki/Pipeline-parameters)
-- [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration)
-- [Interpretation](https://github.com/BenKuhnhaeuser/GPID/wiki/Interpretation)
+- [Interpretation](https://github.com/BenKuhnhaeuser/GPID/wiki/Interpretation)  
+- [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration)  
 - [Tutorial](https://github.com/BenKuhnhaeuser/GPID/wiki/Tutorial)
 
 ## Pipeline overview
