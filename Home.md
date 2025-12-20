@@ -10,7 +10,7 @@ For details on the following topics, please visit the dedicated wiki pages:
 - [Interpretation](https://github.com/BenKuhnhaeuser/GPID/wiki/Interpretation)
 - [Tutorial](https://github.com/BenKuhnhaeuser/GPID/wiki/Tutorial)
 
-# Pipeline overview
+## Pipeline overview
 The key steps of the GeneParliamentID pipeline are:
 1. Select genes with performance of species identification above user-defined threshold
 2. **Align each gene** against reference, select top match based on highest Bit-score
