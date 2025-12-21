@@ -3,21 +3,20 @@ This page explains all pipeline inputs in detail.
 GeneParliamentID takes the following input parameters:  
   
 **Required arguments:**  
-Test sample and reference database:  
-`-s` / `--sample`: Directory containing multipe genes for a sample of unknown identity  
-`-r` / `--reference`: Directory with corresponding reference databases of each gene for lineage of interest  
+Sample and reference datasets:  
+`-i`: Directory containing multiple genes for a sample of unknown identity  
+`-r`: Directory with corresponding reference databases of each gene for lineage of interest  
 
 Calibration files to set pipeline parameters:  
-`-p` / `--performance`: Gene performance (percentage of correctly identified test samples for each gene)  
-`-t` / `--thresholds`: Filtering thresholds  
-`-c` / `--confidence`: Confidence estimates depending on gene support  
+`-g`: Gene performance of each gene (percentage of correctly identified test samples)  
+`-t`: Filtering thresholds  
+`-c`: Confidence estimates depending on gene support  
 
 **Optional argument:**  
-`-g` / `--grouping`: User-defined groups of closely related species  
-
+`-s`: User-defined groups of closely related species  
 
   
-## Test sample `-s` / `--sample`
+## Sample directory `-i`
 Directory containing multiple unaligned genes for the sample to be identified.  
 Gene sequences can be retrieved, for example, from raw targeted sequence capture data using [HybPiper](https://github.com/mossmatters/HybPiper) or [CAPTUS](https://github.com/edgardomortiz/Captus).     
   
@@ -46,7 +45,7 @@ AATTACGACCCGAATCTTAGACCGCAAGAGAAGGCGGTGGAGTATGTGCGGGCTCTTACT
 GCGGCCAAATTAGAGAAGATTTTTGCAAGACCGTTTATTGGAGCAATGGATGGTCATAGA
 ```
 
-## Reference dataset `-r` / `--reference`
+## Reference dataset `-r`
 Directory containing gene sequences for representative samples of the lineage of interest.  
 Gene sequences can be retrieved, for example, from raw targeted sequence capture data using [HybPiper](https://github.com/mossmatters/HybPiper) or [CAPTUS](https://github.com/edgardomortiz/Captus).  
   
@@ -96,8 +95,8 @@ GAATCTCAGATATCAACATCTCGCCGTTGGTGCCTTACGTGTATACTTACATGTATATGT
 TCAACTCTAGCTCTGATTAACAGTTCCGGCACATTGGTTTCTGTACAAAAGGCAATTGCT
 ```  
 
-## Gene performance `-p` / `--performance`
-File detailing gene performance, i.e. the percentage of correctly identified test samples, for all genes that were retrieved.  
+## Gene performance `-g`
+File detailing gene performance, i.e. the percentage of correctly identified test samples, for all genes.  
 This file is automatically produced during [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration), with the file name `calibration_gene_performance.csv`. 
 
 **Requirements:**  
@@ -115,7 +114,7 @@ File `calibration_gene_performance.csv`:
 |Gene3|62.96|
   
 
-## Filtering thresholds `-t` / `--thresholds`  
+## Filtering thresholds `-t`   
 File containing thresholds for gene performance, alignment filtering and parliament size.  
 This file is automatically produced during [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration), with the file name `calibration_filtering_thresholds.csv`.
   
@@ -132,7 +131,7 @@ File `calibration_filtering_thresholds.csv`:
 |98|100|1|5|1e-60|200|30|10|
 
 
-## Confidence estimates `-c` / `--confidence`
+## Confidence estimates `-c`
 File containing confidence estimates depending on the percentage of genes supporting the identification.  
 This file is automatically produced during [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration), with the file name `calibration_confidence_support.csv`.
   
@@ -156,7 +155,7 @@ File `calibration_confidence_support.csv`:
 |(80,100]|100|0|0|
   
 
-## Species groups `-g` / `--groups` (optional)
+## Species groups `-s` (optional)
 File specifying for each species to which user-defined group of closely species it belongs, such as species complex or genus.
 
 **Requirements:**  
