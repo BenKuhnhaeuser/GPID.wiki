@@ -65,8 +65,8 @@ GeneParliamentID requires BLAST, R, and several R packages. It is verified to wo
   - strex 2.0.1
   - withr 3.0.2
   - ggplot2 4.0.0
-  - RColorBrewer 1.1_3
   - ggtext 0.1.2
+  - svglite 2.2.2
 
 ### Installation of dependencies
 We recommend installation of all dependencies using [conda](https://www.anaconda.com/docs/getting-started/miniconda/main) with a new environment:  
@@ -79,4 +79,4 @@ Install BLAST and R:
 `conda install blast=2.17.0 r=4.5.0`  
 
 Install R packages:  
-`conda install r-optparse=1.7.5 r-dplyr=1.1.4 r-tidyr=1.3.1 r-strex=2.0.1 r-withr=3.0.2 r-ggplot2=4.0.0 r-rcolorbrewer=1.1_3 r-ggtext=0.1.2`
+`conda install r-optparse=1.7.5 r-dplyr=1.1.4 r-tidyr=1.3.1 r-strex=2.0.1 r-withr=3.0.2 r-ggplot2=4.0.0 r-ggtext=0.1.2 r-svglite=2.2.2`
