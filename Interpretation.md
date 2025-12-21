@@ -6,37 +6,37 @@ The GeneParliamentID pipeline summarises all individual gene identifications in 
 ## Gene Parliament table
 Example file `Sample_1_gpid.csv`:  
   
-| Sample | Rank | Identification | Species Group | Support (%) | Support (count) | Parliament size (count) | Data check | ID correct (%) | ID close (%) |ID wrong (%)| 
+| Sample | Rank | Identification | Species_group | Support_pct | Support_count | Parliament_size | Data_check | ID_correct_pct | ID_close_pct |ID_wrong_pct| 
 |------|----------------|---------------|-------------|-----------------|-----------------------|----------|--------------|------------|------------|-|
 |Sample_1|1|*Species G*|Group B|75.82|138|182|PASS|100|0|0|
-|Sample_1|2|*Species T*|Group B|16.48|30|182|PASS|
-|Sample_1|3|*Species F*|Group B|3.85|7|182|PASS|
-|Sample_1|4|*Species A*|Group B|2.75|5|182|PASS|
-|Sample_1|5|*Species R*|Group A|0.55|1|182|PASS|
-|Sample_1|5|*Species B*|Group C|0.55|1|182|PASS|
+|Sample_1|2|*Species T*|Group B|16.48|30|
+|Sample_1|3|*Species F*|Group B|3.85|7|
+|Sample_1|4|*Species A*|Group B|2.75|5|
+|Sample_1|5|*Species R*|Group A|0.55|1|
+|Sample_1|5|*Species B*|Group C|0.55|1|
   
 **Definition of variables in the Gene Parliament table**
 - `Sample`: Sample identified using GeneParliamentID
 - `Rank`: Ranking of identification, sorted by percentage of support
 - `Identification`: Species-level identification 
-- `Species group`: Species group to which the identification belongs (if species group have been specified)
-- `Support (%)`: Percentage of genes supporting the identification
-- `Support (count)`: Number of genes supporting the identification
-- `Parliament size (count)`: Number of genes in the Gene Parliament
-- `Data check`: Test whether the user-defined minimum parliament size threshold is met.
+- `Species_group`: Species group to which the identification belongs (if species group have been specified)
+- `Support_pct`: Percentage of genes supporting the identification
+- `Support_count`: Number of genes supporting the identification
+- `Parliament_size`: Number of genes in the Gene Parliament
+- `Data_check`: Test whether the user-defined minimum parliament size threshold is met.
   - `PASS` if the threshold is met 
-  - `FAIL` if the threshold is not met, i.e. if there is insufficent data for reliable identification. The fields `ID correct (%)`, `ID close (%)` and `ID wrong (%)` display `NA` in this case.  
+  - `FAIL` if the threshold is not met, i.e. if there is insufficient data for reliable identification. The fields `ID correct (%)`, `ID close (%)` and `ID wrong (%)` are left empty in this case.  
   
 The identification supported by most genes is the **top identification**. For the top identification only, the probabilities of the identification being `correct`, `close` or `wrong` are given based on the percentage of genes supporting the identification, which was established using a test dataset (see [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration#4-estimate-confidence-in-identification)):
-- `ID correct (%)`: Probability that the top identification is `correct`, i.e. correct to species level
-- `ID close (%)`: Probability that the top identification is `close`, i.e. correct to species group (if provided)
-- `ID wrong (%)`: Probability that the top identification is `wrong`, i.e. neither correct to species nor to species group
+- `ID_correct_pct`: Probability that the top identification is `correct`, i.e. correct to species level
+- `ID_close_pct`: Probability that the top identification is `close`, i.e. correct to species group (if provided)
+- `ID_wrong_pct`: Probability that the top identification is `wrong`, i.e. neither correct to species nor to species group
 
 ## Gene Parliament figure
 For more intuitive interpretation, the Gene Parliament is also represented as a type of bar chart termed a "lollipop plot":
   
-Example file `Sample_1_gpid.pdf`:  
-<img width="800" alt="Entandrophragma_angolense_CQL_EA9_geneparliament" src="https://github.com/user-attachments/assets/55f1da3a-6ba0-4b60-b796-15fea08508d1" />
+Example file `Sample_1_gpid.jpg`:  
+<img width="800" alt="Entandrophragma_angolense_CQL_EA9_geneparliament" src="https://github.com/user-attachments/assets/70cae691-0e4b-45fd-bbcb-15b02621c704" />
 
 **Interpretation of the Gene Parliament plot:**
 - Each identification is represented as a horizontal line
@@ -62,13 +62,13 @@ Characteristics:
 
 **Simplified example:**
   
-| Identification | Species Group | Support (%) | Support (count) | Parliament size (count) | Data check | ID correct (%) | ID close (%) |ID wrong (%)| 
+| Identification | Species_group | Support_pct | Support_count | Parliament_size | Data_check | ID_correct_pct | ID_close_pct |ID_wrong_pct|  
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
 | *Species V* | Group D | 51.46 | 194 | 377 | PASS | 97 | 3 | 0 |
-| *Species C* | Group D | 12.47 | 47 | 377 | PASS |
-| *Species R* | Group Y | 9.28 | 35 | 377 | PASS |
-| *Species M* | Group A | 2.65 | 10 | 377 | PASS |
-| *Species D* | Group E | 1.86 | 7 | 377 | PASS |
+| *Species C* | Group D | 12.47 | 47 |
+| *Species R* | Group Y | 9.28 | 35 |
+| *Species M* | Group A | 2.65 | 10 |
+| *Species D* | Group E | 1.86 | 7 |
 
 **Interpretation:**  
 The identification as *Species V* is supported by 194 genes (51.46%), more than four times as many genes than the second-most supported identification *Species C* (47 genes / 12.47%). *Species V* is therefore supported by a clear majority of genes.  
@@ -84,14 +84,14 @@ Characteristics:
 - Data check passed 
 
 **Simplified example:**
-  
-| Identification | Species Group | Support (%) | Support (count) | Parliament size (count) | Data check | ID correct (%) | ID close (%) |ID wrong (%)| 
+
+| Identification | Species_group | Support_pct | Support_count | Parliament_size | Data_check | ID_correct_pct | ID_close_pct |ID_wrong_pct|  
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
 | *Species H* | Group C |15.71 | 55 | 350 | PASS | 36 | 61 | 3 |
-| *Species Q* | Group C |14.57 | 51 | 350 | PASS |
-| *Species B* | Group C |11.71 | 41 | 350 | PASS |
-| *Species F* | Group D |5.14 | 18 | 350 | PASS |
-| *Species I* | Group A |4.29 | 15 | 350 | PASS |
+| *Species Q* | Group C |14.57 | 51 |
+| *Species B* | Group C |11.71 | 41 |
+| *Species F* | Group D |5.14 | 18 |
+| *Species I* | Group A |4.29 | 15 |
 
 **Interpretation:**  
 The identification as *Species H* is supported by 55 genes (15.71%), only marginally more than the second-most supported identification *Species Q* (51 genes / 14.57%), and *Species B* (41 genes / 11.71%). All three species, which also belong to the same species group, Group C, are therefore plausible identifications. Other identifications have substantially lower support and can thus be disregarded.  
@@ -107,11 +107,11 @@ Characteristics:
 
 **Simplified example:**
   
-| Identification | Species Group | Support (%) | Support (count) | Parliament size (count) | Data check | ID correct (%) | ID close (%) |ID wrong (%)| 
+| Identification | Species_group | Support_pct | Support_count | Parliament_size | Data_check | ID_correct_pct | ID_close_pct |ID_wrong_pct|  
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
-| *Species C* | Group K | 50 | 2 | 4 | FAIL | NA | NA | NA |
-| *Species Z* | Group M | 25 | 1 | 4 | FAIL |
-| *Species P* | Group R | 25 | 1 | 4 | FAIL |
+| *Species C* | Group K | 50 | 2 | 4 | FAIL | | | |
+| *Species Z* | Group M | 25 | 1 |
+| *Species P* | Group R | 25 | 1 |
 
 
 **Interpretation:**  
