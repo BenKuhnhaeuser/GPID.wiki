@@ -125,10 +125,10 @@ For example, an identification supported by between 40 and 60% of genes has a pr
 |(60,80]|100|0|0|
 |(80,100]|100|0|0|
 
-### `groups` folder
+### `species_groups` folder
 This optional file specifies for each species a user-defined group of closely related species. This could be at any taxonomic level, for example, family, genus, or based on an infrageneric classification. In this case, we specified the genera as our species groups.
   
-File `groups.csv`:
+File `species_groups.csv`:
   
 |genus_species|species_group|
 |-|-|
@@ -155,10 +155,14 @@ Notes:
 **Run GeneParliamentID**  
 To run the GeneParliamentID pipeline using the example data, execute the following command from the `example_data` directory:  
   
-`bash gpid.sh --sample ./samples/CQL_2/ --reference ./reference/ --performance ./calibration/calibration_gene_performance.csv --thresholds ./calibration/calibration_filtering_thresholds.csv --confidence ./calibration/calibration_confidence_support.csv --groups ./groups/groups.csv`
+`gpid -i samples/CQL_2/ -r reference/ -g calibration/calibration_gene_performance.csv -t calibration/calibration_filtering_thresholds.csv -c calibration/calibration_confidence_support.csv -s species_groups/species_groups.csv`
   
-This will geneate two files in the current directory:
-- `CQL_2_gpid.csv`: The Gene Parliament as a table
-- `CQL_2_gpid.pdf`: The Gene Parliament as a plot 
+This will generate the following files in the current directory:
+- Gene Parliament table:
+  - `CQL_2_gpid.csv`
+- Gene Parliament figure (in different formats):
+  - `CQL_2_gpid.jpg`
+  - `CQL_2_gpid.pdf`
+  - `CQL_2_gpid.svg` 
 
 For interpretation of the Gene Parliament results files, see [Interpretation](https://github.com/BenKuhnhaeuser/GPID/wiki/Interpretation).
