@@ -5,7 +5,7 @@ GeneParliamentID takes the following input parameters:
 **Required arguments:**  
 Sample and reference datasets:  
 `-i`: Directory containing multiple genes for a sample of unknown identity  
-`-r`: Directory with corresponding reference databases of each gene for lineage of interest  
+`-r`: Directory with corresponding BLAST reference databases of each gene for lineage of interest  
 
 Calibration files to set pipeline parameters:  
 `-g`: Gene performance of each gene (percentage of correctly identified test samples)  
@@ -45,18 +45,22 @@ AATTACGACCCGAATCTTAGACCGCAAGAGAAGGCGGTGGAGTATGTGCGGGCTCTTACT
 GCGGCCAAATTAGAGAAGATTTTTGCAAGACCGTTTATTGGAGCAATGGATGGTCATAGA
 ```
 
-## Reference dataset `-r`
-Directory containing gene sequences for representative samples of the lineage of interest.  
-Gene sequences can be retrieved, for example, from raw targeted sequence capture data using [HybPiper](https://github.com/mossmatters/HybPiper) or [CAPTUS](https://github.com/edgardomortiz/Captus).  
+## Reference directory `-r`
+Directory containing BLAST databases of the same genes that were retrieved for the sample of interest. Each database contains representative samples of the lineage of interest. The genes retrieved for the sample may only be a subset of the genes in the reference dataset. For example, the reference directory may contain 300 genes, of which 200 were retrieved for a sample.
   
-**Requirements:**  
+The BLAST reference databases need to be built from unaligned gene sequence data files that contain representative samples with known species identify of the lineage of interest. This only needs to be done once. Gene sequences can be retrieved, for example, from raw targeted sequence capture data using [HybPiper](https://github.com/mossmatters/HybPiper) or [CAPTUS](https://github.com/edgardomortiz/Captus). 
+
+Building reference databases thus involves two steps:
+
+### 1) Prepare sequence files in the right format
+First, you need to ensure that all sequence data files have the correct format:  
 - Gene sequences need to be unaligned and in `.FNA` format
 - Sample names in each file need to be identical.  
-- Each reference sample name needs to start with genus and species name `<Genus>_<species>`, followed by a unique identifier for the sample.
+- **Each reference sample name needs to start with genus and species name `<Genus>_<species>`**, followed by a unique identifier for the sample.
 - Use underscores `_` as separators in the reference sample names
 
-**Example contents of reference directory**   
-Gene1.FNA:
+Example reference sequence files:   
+File `Gene1.FNA:`  
 ```
 >Entandrophragma_angolense_CQL_22
 CTCCCATATAGGGGTGCTTGGTTGTGGGTGGGTTCTGAGATGATTCATTTAATGGAACTT
@@ -72,7 +76,7 @@ CCAAATCCAGACCCCTTAACGGGACGACCGGCACATGGTGGTCGAGATCGTCATACTTGT
 ATTGCGATTCGAGATGTGTCTAAACTGAAAATAATCCTTGACAAAGCAGGTGTTCCTTAC
 ```  
 
-Gene2.FNA:  
+File `Gene2.FNA:`  
 ```
 >Entandrophragma_angolense_CQL_22
 GTTGGGGATCTACACGGAGACCTTGATCAAGCGAGATGTGCACTTGAGATTGCTGGTGTC
@@ -82,7 +86,7 @@ GTTGGGGATCTACACGGAGACCTTGATCAAGCGAGATGTGCACTTGAGATTGCTGGTGTC
 GCTGGGGATCTACATGGAGACCTTGATCAAGCAAGATGTGCACTTGAGATTGCTGGTGTC
 ```  
 
-Gene3.FNA:  
+File `Gene3.FNA:`  
 ```
 >Entandrophragma_angolense_CQL_22
 GAATCTCAAGGATTAACATCTCGACGATTGTGTCTTACATGTATATGTTCAACTCTAGCT
@@ -94,6 +98,26 @@ TACGAGTTTACAGAATGTCCAAATTGTTATGGTCGTGGGAAACTTGTGTGTCCGGTTTGC
 GAATCTCAGATATCAACATCTCGCCGTTGGTGCCTTACGTGTATACTTACATGTATATGT
 TCAACTCTAGCTCTGATTAACAGTTCCGGCACATTGGTTTCTGTACAAAAGGCAATTGCT
 ```  
+
+### 2) Build BLAST reference databases
+Once you have ensured that each reference sequence file has the right format, you can build BLAST databases from these files. This only requires a simple command that should run very quickly for each file.
+
+First, create a list of all gene names, one per line:  
+`for f in *.FNA; do echo ${f/.FNA}; done > genelist.txt`  
+  
+Example contents of `genelist.txt`:
+```
+Gene1
+Gene2
+Gene3
+...
+Gene353
+```
+
+Second, run a loop to build a database for each gene in the list:  
+`for gene in $(cat genelist.txt); do makeblastdb -in "$gene".FNA -parse_seqids -dbtype nucl; done`  
+
+This creates a number of additional files for each gene in the reference directory with endings such as `.ndb` or `.njs`. 
 
 ## Gene performance `-g`
 File detailing gene performance, i.e. the percentage of correctly identified test samples, for all genes.  
