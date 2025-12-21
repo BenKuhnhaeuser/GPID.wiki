@@ -33,7 +33,12 @@ The identification supported by most genes is the **top identification**. For th
 - `ID_wrong_pct`: Probability that the top identification is `wrong`, i.e. neither correct to species nor to species group
 
 ## Gene Parliament figure
-For more intuitive interpretation, the Gene Parliament is also represented as a type of bar chart termed a "lollipop plot":
+For more intuitive interpretation, the Gene Parliament is also represented as a type of bar chart termed a "lollipop plot". A maximum of the 10 highest-supported identifications is shown to maintain readability. 
+  
+The file is saved in three different formats to allow full flexibility for different use cases:
+- `.jpg`: rasterised image file. Standard image format.
+- `.pdf`: portable document format. Vectorised file, thus zoomable without losing resolution.
+- `.svg`: vector graphics file. Allows editing of all original figure components, e.g. in Inkscape or Photoshop.
   
 Example file `Sample_1_gpid.jpg`:  
 <img width="800" alt="Entandrophragma_angolense_CQL_EA9_geneparliament" src="https://github.com/user-attachments/assets/70cae691-0e4b-45fd-bbcb-15b02621c704" />
