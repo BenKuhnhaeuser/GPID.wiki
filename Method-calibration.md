@@ -13,14 +13,14 @@ Method calibration requires a test dataset of samples with known species identit
 - Sufficient number of test samples. The more samples, the more reliable the method calibration will be. While we can't offer a definitive number, we found that approximately 100 samples can allow good insights into the effect of different calibration decisions.
 
 ## Method calibration
-Method calibration involves running the GeneParliamentID pipeline with a large number of different settings to assess the effect of different pipeline parameters and filtering thresholds on overall accuracy (the percentage of correctl identified samples) and retrievability (the percentage of samples retrieved following application of filters). For each parameter that can be changed, a plot of accuracy and retrievability depending on the filtering threshold is produced. This enables you to make an informed decision on the optimal thresholds and parameters in four steps (see below), one at a time:  
+Method calibration involves running the GeneParliamentID pipeline with a large number of different settings to assess the effect of different pipeline parameters and filtering thresholds on overall accuracy (the percentage of correctly identified samples) and retrievability (the percentage of samples retrieved following application of filters). For each parameter that can be changed, a plot of accuracy and retrievability depending on the filtering threshold is produced. This enables you to make an informed decision on the optimal thresholds and parameters in four steps (see below), one at a time:  
 
 1. Select optimal **alignment filtering thresholds**
 2. Calculate gene performance (percentage of correct identifications) and select optimal **gene performance thresholds**
 3. Select minimum **parliament size threshold**  
 4. **Estimate confidence** of identification depending on the percentage of genes supporting the top identification  
 
-After each calibration step, the optimal thresholds need to be **manually specified**. This optimal threshold is then fixed for the remaining calibration steps. For example, once optimal alignment filtering thresholds have been specified, these thresholds are then applied to all subsequence calibration steps.  
+After each calibration step, the optimal thresholds need to be **manually specified**. This optimal threshold is then fixed for the remaining calibration steps. For example, once optimal alignment filtering thresholds have been specified, these thresholds are then applied to all subsequent calibration steps.  
 
 To allow full flexibility in selecting parameters, method calibration is conducted as an interactive R script `calibration.R`. 
 
@@ -160,7 +160,7 @@ for gene in `cat $genelist`; do
         # Match query samples against BLAST database
         blastn -query "$test_dir"/"$gene".FNA -db "$ref_dir"/"$gene".FNA -task megablast -outfmt "6 qseqid sseqid pident length mismatch gapopen evalue bitscore" -max_target_seqs 1000000 |
 
-        # Sort by query (k1,1) and then by bit score (k8,8), descending and numerical (rn), shuffing identical reference queries (k2,2R)
+        # Sort by query (k1,1) and then by bit score (k8,8), descending and numerical (rn), shuffling identical reference queries (k2,2R)
         sort -t $'\t' -k1,1 -k8,8rn -k2,2R |
 
         # Get first match per query (which is the one with the highest bit score)
@@ -176,7 +176,7 @@ for gene in `cat $genelist`; do
 # Method calibration
 Method calibration is performed using the interactive script `calibration.R`, which contains detailed step-by-step instructions. For each calibration step, one or multiple figures and corresponding tables are produced to enable an informed decision on the parameters optimal for the given dataset.  
   
-After each calibration step, the optimal thresholds need to be **manually specified**. This optimal threshold is then fixed for the remaining calibration steps. For example, once optimal alignment filtering thresholds have been specified, these thresholds are then applied to all subsequence calibration steps.  
+After each calibration step, the optimal thresholds need to be **manually specified**. This optimal threshold is then fixed for the remaining calibration steps. For example, once optimal alignment filtering thresholds have been specified, these thresholds are then applied to all subsequent calibration steps.  
 
 The script requires the file `blast.tsv` as an input. Optionally, a file specifying for each species a species group can be provided.  
 
@@ -251,9 +251,77 @@ In this case, estimating confidence using 5 bins might be the preferred choice f
 <img width="400" alt="Confidence_7_bins" src="https://github.com/user-attachments/assets/c5527395-5173-4f49-9d12-639a515ee2df" /> 
 
 ## Outputs: calibration files
-Based on the optimal thresholds and parameters specified in the script, the following calibration files are produced at the end of the script:  
-- Gene performance table: `calibration_gene_performance.csv`
-- Filtering thresholds: `calibration_filtering_thresholds.csv`
-- Confidence estimates: `calibration_confidence_support.csv`  
+Based on the optimal thresholds and parameters specified in the script, the following three calibration files are produced as the last step of the script:  
+
+**Gene performance table `calibration_gene_performance.csv`:**  
+This file contains the gene performance for each gene (`id_correct_pct`), i.e. the percentage of test samples that were correctly identified to species.  
+Example file:  
+  
+|gene|id_correct_pct|
+|----|-----------|
+|Gene1|56.67|
+|Gene2|65.22|
+|Gene3|65.11|
+|Gene4|85|
+|Gene5|47.56|
+  
+**Filtering thresholds table `calibration_filtering_thresholds.csv`:**  
+This file contains the thresholds that were identified as optimal for the given lineage.  
+Example file:  
+    
+|simimilarity|length|gap|mismatch|evalue|bitscore|gene_performance|parliament_size|
+|-|-|-|-|-|-|-|-|
+|98|100|1|5|1e-60|200|30|10|
+  
+**Confidence estimates table `calibration_confidence_support.csv`:**  
+This file contains the probability of the top identification being correct, close or wrong, depending on the percentage of genes supporting the identification.  
+Example file:  
+  
+|support|correct|close|wrong|
+|-------|-------|-----|-----|
+|[0,20]|0|0|100|
+|(20,40]|78.57|21.43|0|
+|(40,60]|82.14|17.86|0|
+|(60,80]|100|0|0|
+|(80,100]|100|0|0|
 
 These calibration files can be directly used as input in the GeneParliamentID pipeline.
+
+# Bypassing method calibration
+It is possible to run GeneParliamentID without conducting method calibration by providing "dummy" calibration files with maximally lenient thresholds that pass all filtering steps.  
+  
+**WARNING:** This will most likely result in considerably reduced accuracy of identification.  
+  
+Doing this may be justified e.g. if a test dataset is not available or when conducting a first explorative analysis.  
+  
+## Dummy calibration files
+
+**Dummy gene performance table:**  
+To include all genes in the analyses, set `id_correct_pct` to `100` for all genes.  
+  
+|gene|id_correct_pct|
+|----|-----------|
+|Gene1|100|
+|Gene2|100|
+|Gene3|100|
+|...|100|
+|Gene353|100|
+  
+**Dummy filtering thresholds table:**  
+To disable all filtering, set minimum thresholds to `0` and maximum thresholds to `99999`:  
+    
+|simimilarity|length|gap|mismatch|evalue|bitscore|gene_performance|parliament_size|
+|-|-|-|-|-|-|-|-|
+|0|0|99999|99999|99999|0|0|0|
+  
+**Dummy confidence estimates table:**  
+To include dummy confidence estimates, specify a single bin from 0 to 100, with `NA` for all categories:  
+  
+|support|correct|close|wrong|
+|-------|-------|-----|-----|
+|[0,100]|NA|NA|NA|
+
+
+
+
+
