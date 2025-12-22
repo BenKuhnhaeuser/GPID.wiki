@@ -158,11 +158,32 @@ To run the GeneParliamentID pipeline using the example data, execute the followi
 `gpid -i samples/CQL_2/ -r reference/ -g calibration/calibration_gene_performance.csv -t calibration/calibration_filtering_thresholds.csv -c calibration/calibration_confidence_support.csv -s species_groups/species_groups.csv`
   
 This will generate the following files in the current directory:
-- Gene Parliament table:
+- Gene Parliament table with all identifications:
   - `CQL_2_gpid.csv`
-- Gene Parliament figure (in different formats):
+- Gene Parliament figure (in different formats) with top 10 identifications:
   - `CQL_2_gpid.jpg`
   - `CQL_2_gpid.pdf`
   - `CQL_2_gpid.svg` 
+  
+# Interpretation of results
 
-For interpretation of the Gene Parliament results files, see [Interpretation](https://github.com/BenKuhnhaeuser/GPID/wiki/Interpretation).
+## Gene Parliament figure
+The Gene Parliament figure gives a quick overview of the top 10 identifications that were retrieved and their relative support.  
+
+In this case, a clear majority of genes (45.1%) support the identification as *Entandrophragma angolense*, whilst *Entandrophragma excelsum* (18.85%) and *Entandrophragma congoense* (16.39%) also get sizeable support. Other species have almost negligible support, but all belong to the same genus *Entandrophragma*:  
+    
+<img width="800" alt="Gene Parliament CQL_2" src="https://github.com/user-attachments/assets/d3b1d9da-e18f-4507-bfb4-8ee523509d68" />
+
+## Gene Parliament table  
+To see all identifications that were retrieved, we can have a look at the Gene Parliament table. Importantly, the table contains for the top identification information on the probability of the identification being correct (correct to species level), close (correct to species group) or wrong (neither correct to species nor to species group). This probability is based on the percentage of genes supporting the top identification (`Support_pct`) and was estimated using a test dataset during method calibration.  
+
+In this case, the table indicates a probability of 82.14% that the identification is `correct` to species level, and a further 17.86% (thus totaling 100%) that the identification is `close`, i.e. correct to species group (in this case genus). The probability that the identification is `wrong`, i.e. neither correct nor close, is estimated to be 0. Overall, we can be fully confident that the sample belongs to the genus *Entandrophragma*, and have high confidence that it was taken from the species *Entandrophragma_angolense*.  
+  
+| Sample | Rank | Identification | Species_group | Support_pct | Support_count | Parliament_size | Data_check | ID_correct_pct | ID_close_pct |ID_wrong_pct|  
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
+| CQL_2 | 1 | *Entandrophragma_angolense* | Entandrophragma | 45.08 | 55| 122 | PASS | 82.14 | 17.86 | 0 |
+| CQL_2 | 2 | *Entandrophragma_excelsum* | Entandrophragma | 18.85 | 23 |
+| CQL_2 | 3 | *Entandrophragma_congoense* | Entandrophragma | 16.39 | 20 |
+| ... |  |  |  |  |  |
+
+For more details on how to interpret the Gene Parliament and different scenarios you might encounter, see [Interpretation](https://github.com/BenKuhnhaeuser/GPID/wiki/Interpretation).
