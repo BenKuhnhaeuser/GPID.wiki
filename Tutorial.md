@@ -14,6 +14,12 @@ This option also downloads all example files and calibration file templates.
 
 3. Download the scripts manually by [clicking this link](https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/scripts).
 
+### Make scripts executable
+First, navigate to the scripts folder.  
+In the scripts folder, make the command line scripts executable using `chmod +x`:  
+
+`chmod +x gpid parliament.R`
+
 ### Dependencies
 Install dependencies in new [conda](https://www.anaconda.com/docs/getting-started/miniconda/main) environment:  
 `conda create --name gpid`  
