@@ -184,7 +184,7 @@ Places in the script where user input is required are highlighted using `INPUT R
 
 **Adjusting thresholds**
 - Thresholds are always defined as a sequence (seq) of values between a minimum value and maximum value, with the specified step size
-- E.g., "seq(50,100,1)" creates thresholds from 50 to 100 in steps of 1
+- E.g., `seq(50,100,1)` creates thresholds from 50 to 100 in steps of 1
 - Thresholds can be adjusted for each variable as desired by changing the minimum, maximum, or step size
 
 ## 1. Alignment filtering thresholds
@@ -228,7 +228,7 @@ Second, the top identifications are assigned to "bins" depending on the percenta
 - The range of support is first divided into n equal-sized bins
 - The top identifications are assigned to bins depending on the percentage of genes supporting the identification
 - For each bin, the percentage of correct, close and wrong identifications is estimated, and the number of samples assigned to the bin is calculated  
-By default, confidence estimates are produced for between 1 and 10 bins (the number of bins can be adjusted freely). For example, if the number of bins is set to 5, five categories of 0-20%, >20-40%, >40-60%, >60-80% and >80-100% are created. A top identification supported by 37% of genes would be assigned the category ">20-40%".
+By default, confidence estimates are produced for between 1 and 10 bins (the number of bins can be adjusted freely). For example, if the number of bins is set to 5, five categories of `0-20%`, `>20-40%`, `>40-60%`, `>60-80%` and `>80-100%` are created. A top identification supported by 37% of genes would be assigned the category `>20-40%`.
 
 For each number of bins, a plot showing support for each bin is produced.  
 
@@ -254,10 +254,10 @@ In this case, estimating confidence using 5 bins might be the preferred choice f
 Based on the optimal thresholds and parameters specified in the script, the following three calibration files are produced as the last step of the script:  
 
 **Gene performance table `calibration_gene_performance.csv`:**  
-This file contains the gene performance for each gene (`id_correct_pct`), i.e. the percentage of test samples that were correctly identified to species.  
+This file contains in the first column the gene name and in the second column the performance of the gene, i.e. the percentage of test samples that were correctly identified to species.   
 Example file:  
   
-|gene|id_correct_pct|
+|gene|performance|
 |----|-----------|
 |Gene1|56.67|
 |Gene2|65.22|
@@ -266,10 +266,10 @@ Example file:
 |Gene5|47.56|
   
 **Filtering thresholds table `calibration_filtering_thresholds.csv`:**  
-This file contains the thresholds that were identified as optimal for the given lineage.  
+This file contains the thresholds that were identified as optimal for the given lineage. Each variable is preceded by `min` or `max`, depending on whether the threshold is a minimum or maximum.  
 Example file:  
-    
-|simimilarity|length|gap|mismatch|evalue|bitscore|gene_performance|parliament_size|
+  
+|min_similarity|min_length|max_gapopens|max_mismatches|max_evalue|min_bitscore|min_gene_performance|min_parliament_size|
 |-|-|-|-|-|-|-|-|
 |98|100|1|5|1e-60|200|30|10|
   
@@ -277,7 +277,7 @@ Example file:
 This file contains the probability of the top identification being correct, close or wrong, depending on the percentage of genes supporting the identification.  
 Example file:  
   
-|support|correct|close|wrong|
+|range_support|probability_correct|probability_close|probability_wrong|
 |-------|-------|-----|-----|
 |[0,20]|0|0|100|
 |(20,40]|78.57|21.43|0|
@@ -297,9 +297,9 @@ Doing this may be justified e.g. if a test dataset is not available or when cond
 ## Dummy calibration files
 
 **Dummy gene performance table:**  
-To include all genes in the analyses, set `id_correct_pct` to `100` for all genes.  
+To include all genes in the analyses, set `performance` to `100` for all genes.  
   
-|gene|id_correct_pct|
+|gene|performance|
 |----|-----------|
 |Gene1|100|
 |Gene2|100|
@@ -310,14 +310,14 @@ To include all genes in the analyses, set `id_correct_pct` to `100` for all gene
 **Dummy filtering thresholds table:**  
 To disable all filtering, set minimum thresholds to `0` and maximum thresholds to `99999`:  
     
-|simimilarity|length|gap|mismatch|evalue|bitscore|gene_performance|parliament_size|
+|min_similarity|min_length|max_gapopens|max_mismatches|max_evalue|min_bitscore|min_gene_performance|min_parliament_size|
 |-|-|-|-|-|-|-|-|
 |0|0|99999|99999|99999|0|0|0|
   
 **Dummy confidence estimates table:**  
 To include dummy confidence estimates, specify a single bin from 0 to 100, with `NA` for all categories:  
   
-|support|correct|close|wrong|
+|range_support|probability_correct|probability_close|probability_wrong|
 |-------|-------|-----|-----|
 |[0,100]|NA|NA|NA|
 
