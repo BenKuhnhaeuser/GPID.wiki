@@ -13,15 +13,15 @@ This option also downloads all example files and calibration file templates.
 3. Download the scripts manually by [clicking this link](https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/scripts).
 
 This will download a folder `scripts` with the following scripts:
-- `gpid`: The main script
+- `gpid`: The main script, to be used with the command line
 - `parliament.R`: an R script that is called internally by `gpid`. This script cannot be used on its own.
-- `calibration.R`: the R script for method calibration
+- `calibration.R`: an interactive R script for method calibration
   
 ### Make scripts executable
 First, navigate to the scripts folder.  
-In the scripts folder, make all scripts executable using `chmod +x`:  
+In the scripts folder, make the command line scripts executable using `chmod +x`:  
 
-`chmod +x gpid parliament.R calibration.R`
+`chmod +x gpid parliament.R`
 
 ### Add `scripts` folder to your `PATH`
 To be able to run the script from anywhere on your machine, you need to add the scripts directory to your `PATH`.  
