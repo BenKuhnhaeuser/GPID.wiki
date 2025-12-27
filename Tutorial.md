@@ -185,9 +185,9 @@ To see all identifications that were retrieved, we can have a look at the Gene P
 
 In this case, the table indicates a probability of 82.14% that the identification is `correct` to species level, and a further 17.86% (thus totaling 100%) that the identification is `close`, i.e. correct to species group (in this case genus). The probability that the identification is `wrong`, i.e. neither correct nor close, is estimated to be 0. Overall, we can be fully confident that the sample belongs to the genus *Entandrophragma*, and have high confidence that it was taken from the species *Entandrophragma_angolense*.  
   
-| Sample | Rank | Identification | Species_group | Support_pct | Support_count | Parliament_size | Data_check | ID_correct_pct | ID_close_pct |ID_wrong_pct|  
+| Sample | Rank | Identification | Species_group | Support_pct | Support_count | Parliament_size | Data_checks | ID_correct_pct | ID_close_pct |ID_wrong_pct|  
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
-| CQL_2 | 1 | *Entandrophragma_angolense* | Entandrophragma | 45.08 | 55| 122 | PASS | 82.14 | 17.86 | 0 |
+| CQL_2 | 1 | *Entandrophragma_angolense* | Entandrophragma | 45.08 | 55| 122 | PASSED | 82.14 | 17.86 | 0 |
 | CQL_2 | 2 | *Entandrophragma_excelsum* | Entandrophragma | 18.85 | 23 |
 | CQL_2 | 3 | *Entandrophragma_congoense* | Entandrophragma | 16.39 | 20 |
 | ... |  |  |  |  |  |
