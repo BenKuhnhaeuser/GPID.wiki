@@ -6,9 +6,9 @@ The GeneParliamentID pipeline summarises all individual gene identifications in 
 ## Gene Parliament table
 Example file `Sample_1_gpid.csv`:  
   
-| Sample | Rank | Identification | Species_group | Support_pct | Support_count | Parliament_size | Data_check | ID_correct_pct | ID_close_pct |ID_wrong_pct| 
+| Sample | Rank | Identification | Species_group | Support_pct | Support_count | Parliament_size | Data_checks | ID_correct_pct | ID_close_pct |ID_wrong_pct| 
 |------|----------------|---------------|-------------|-----------------|-----------------------|----------|--------------|------------|------------|-|
-|Sample_1|1|*Species G*|Group B|75.82|138|182|PASS|100|0|0|
+|Sample_1|1|*Species G*|Group B|75.82|138|182|PASSED|100|0|0|
 |Sample_1|2|*Species T*|Group B|16.48|30|
 |Sample_1|3|*Species F*|Group B|3.85|7|
 |Sample_1|4|*Species A*|Group B|2.75|5|
@@ -23,14 +23,20 @@ Example file `Sample_1_gpid.csv`:
 - `Support_pct`: Percentage of genes supporting the identification
 - `Support_count`: Number of genes supporting the identification
 - `Parliament_size`: Number of genes in the Gene Parliament
-- `Data_check`: Test whether the user-defined minimum parliament size threshold is met.
-  - `PASS` if the threshold is met 
-  - `FAIL` if the threshold is not met, i.e. if there is insufficient data for reliable identification. The fields `ID correct (%)`, `ID close (%)` and `ID wrong (%)` are left empty in this case.  
+- `Data_checks`: Indicates whether the user-defined thresholds for 1) gene performance, 2) alignment filtering and 3) parliament size were met.
+  - `PASSED` if all thresholds were met  
+  - `FAILED_1` if no gene passed the threshold for gene performance. Only a minimal gene parliament table is produced in this case.  
+  - `FAILED_2` if no gene passed the alignment filtering thresholds. Only a minimal gene parliament table is produced in this case.  
+  - `FAILED_3` if the parliament size threshold was not passed. A gene parliament table and figure are produced, but the fields `ID_correct_pct`, `ID_close_pct` and `ID_wrong_pct` are left empty.  
+
+  Note that the data checks are conducted in sequence. E.g., `FAILED_2` implies that at least one gene passed the gene performance threshold.
   
 The identification supported by most genes is the **top identification**. For the top identification only, the probabilities of the identification being `correct`, `close` or `wrong` are given based on the percentage of genes supporting the identification, which was established using a test dataset (see [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration#4-estimate-confidence-in-identification)):
-- `ID_correct_pct`: Probability that the top identification is `correct`, i.e. correct to species level
-- `ID_close_pct`: Probability that the top identification is `close`, i.e. correct to species group (if provided)
-- `ID_wrong_pct`: Probability that the top identification is `wrong`, i.e. neither correct to species nor to species group
+- `ID_correct_pct`: Probability that the top identification is `correct`, i.e. correct to species level  
+- `ID_close_pct`: Probability that the top identification is `close`, i.e. correct to species group (if provided), excluding `correct` identifications.    
+- `ID_wrong_pct`: Probability that the top identification is `wrong`, i.e. neither correct to species nor to species group  
+  
+  Note: Because `ID_close_pct` does not include `correct` identifications, `ID_close_pct` and `ID_correct_pct` need to be added to retrieve the probability that an identification is correct to species group. For example, if `ID_correct_pct` is `72%` and `ID_close_pct` is `14%`, the probability of the identification to be correct to species group is `72% + 14% = 86%`.
 
 ## Gene Parliament figure
 For more intuitive interpretation, the Gene Parliament is also represented as a type of bar chart termed a "lollipop plot". A maximum of the 10 highest-supported identifications is shown to maintain readability. 
@@ -67,9 +73,9 @@ Characteristics:
 
 **Simplified example:**
   
-| Identification | Species_group | Support_pct | Support_count | Parliament_size | Data_check | ID_correct_pct | ID_close_pct |ID_wrong_pct|  
+| Identification | Species_group | Support_pct | Support_count | Parliament_size | Data_checks | ID_correct_pct | ID_close_pct |ID_wrong_pct|  
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
-| *Species V* | Group D | 51.46 | 194 | 377 | PASS | 97 | 3 | 0 |
+| *Species V* | Group D | 51.46 | 194 | 377 | PASSED | 97 | 3 | 0 |
 | *Species C* | Group D | 12.47 | 47 |
 | *Species R* | Group Y | 9.28 | 35 |
 | *Species M* | Group A | 2.65 | 10 |
@@ -90,9 +96,9 @@ Characteristics:
 
 **Simplified example:**
 
-| Identification | Species_group | Support_pct | Support_count | Parliament_size | Data_check | ID_correct_pct | ID_close_pct |ID_wrong_pct|  
+| Identification | Species_group | Support_pct | Support_count | Parliament_size | Data_checks | ID_correct_pct | ID_close_pct |ID_wrong_pct|  
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
-| *Species H* | Group C |15.71 | 55 | 350 | PASS | 36 | 61 | 3 |
+| *Species H* | Group C |15.71 | 55 | 350 | PASSED | 36 | 61 | 3 |
 | *Species Q* | Group C |14.57 | 51 |
 | *Species B* | Group C |11.71 | 41 |
 | *Species F* | Group D |5.14 | 18 |
@@ -112,9 +118,9 @@ Characteristics:
 
 **Simplified example:**
   
-| Identification | Species_group | Support_pct | Support_count | Parliament_size | Data_check | ID_correct_pct | ID_close_pct |ID_wrong_pct|  
+| Identification | Species_group | Support_pct | Support_count | Parliament_size | Data_checks | ID_correct_pct | ID_close_pct |ID_wrong_pct|  
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
-| *Species C* | Group K | 50 | 2 | 4 | FAIL | | | |
+| *Species C* | Group K | 50 | 2 | 4 | FAILED_3 | | | |
 | *Species Z* | Group M | 25 | 1 |
 | *Species P* | Group R | 25 | 1 |
 
@@ -122,6 +128,6 @@ Characteristics:
 **Interpretation:**  
 The identification as *Species C* is supported by 2 genes (50%), twice as many as the other identifications *Species Z* and *Species P* (1 gene / 25% each).  
   
-However, the data check indicates that the threshold for minimum parliament size has not been passed, indicating that there is insufficient data for a reliable identification.  
+However, the data check result `FAILED_3` shows that the threshold for minimum parliament size has not been passed, indicating that there is insufficient data for a reliable identification.  
   
 Because the data check has been failed, no confidence estimates for the top identification are provided.
