@@ -69,7 +69,7 @@ There are three commonly encountered scenarios of identification using GeneParli
 ##  1. One single identification supported by most genes
 Characteristics:
 - A clear majority of genes supports one single identification
-- Data check passed  
+- Data checks passed  
 
 **Simplified example:**
   
@@ -84,7 +84,7 @@ Characteristics:
 **Interpretation:**  
 The identification as *Species V* is supported by 194 genes (51.46%), more than four times as many genes than the second-most supported identification *Species C* (47 genes / 12.47%). *Species V* is therefore supported by a clear majority of genes.  
   
-The data check indicates that the threshold for minimum parliament size has been passed, indicating that there is sufficient data for a reliable identification.  
+The data checks indicate that all filtering thresholds have been passed, indicating that there is sufficient data for a reliable identification.
 
 Based on the results of method calibration using test samples and the percentage of genes supporting the identification, the probability for the top identification to be correct to species level is estimated to be 97%, and to species Group D a further 3% (100% total). The probability of the identification to be neither correct to species nor to species group is 0%.
 
@@ -92,7 +92,7 @@ Based on the results of method calibration using test samples and the percentage
 ## 2. Multiple competing identifications with similar support
 Characteristics:
 - The support for the top identification is similar to the next-most supported identifications
-- Data check passed 
+- Data checks passed 
 
 **Simplified example:**
 
@@ -107,7 +107,7 @@ Characteristics:
 **Interpretation:**  
 The identification as *Species H* is supported by 55 genes (15.71%), only marginally more than the second-most supported identification *Species Q* (51 genes / 14.57%), and *Species B* (41 genes / 11.71%). All three species, which also belong to the same species group, Group C, are therefore plausible identifications. Other identifications have substantially lower support and can thus be disregarded.  
   
-The data check indicates that the threshold for minimum parliament size has been passed, indicating that there is sufficient data for a reliable identification.  
+The data checks indicate that all filtering thresholds have been passed, indicating that there is sufficient data for a reliable identification.  
   
 Based on the results of method calibration using test samples and the percentage of genes supporting the identification, the probability for the top identification to be correct is estimated to be 36%, but the identification to species Group C is is estimated to be correct at a further 61% (97% total). The probability of the identification to be neither correct to species nor to species group is 3%.
 
