@@ -97,7 +97,7 @@ AAAGAAATGACTGGCTTGGCTATTGGTGTCTCAAGCATGAAGTCTGGTGAACATGCCCTG
 TTACATGTGGGCTGGGAATTGGGTTATGGGAAAGAAGGAAGCTTTTCTTTCCCAAATGTG
 ```
 
-### `calibrations` folder
+### `calibration` folder
 This folder contains the three required calibration files.  
 All calibration files were produced using the calibration script and a set of test samples of known identity, see [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration).
   
