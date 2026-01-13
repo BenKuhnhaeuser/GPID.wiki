@@ -1,6 +1,7 @@
 This page explains all pipeline inputs in detail.  
 ## Overview
-GeneParliamentID takes the following input parameters:  
+GeneParliamentID analyses a single sample at a time.  
+The pipeline takes the following input parameters:  
   
 **Required arguments:**  
 Sample and reference datasets:  
@@ -17,11 +18,12 @@ Calibration files to set pipeline parameters:
 
   
 ## Sample directory `-i`
-Directory containing multiple unaligned genes for the sample to be identified.  
+Directory containing one file per gene for the sample to be identified. Each file contains a single corresponding gene sequence for the sample.  
 Gene sequences can be retrieved, for example, from raw targeted sequence capture data using [HybPiper](https://github.com/mossmatters/HybPiper) or [CAPTUS](https://github.com/edgardomortiz/Captus).     
   
 **Requirements:**  
-- Gene sequences need to be unaligned and in `.FNA` format
+- Gene sequences need to be in fasta format and ending with an `.FNA` suffix
+- The gene files need to be named with the gene name, and nothing else than the gene name should be included before the `.FNA` suffix
 - Gene names need to match the gene names in the reference dataset.  
 - Sample names in each file need to be identical.  
 
@@ -48,13 +50,14 @@ GCGGCCAAATTAGAGAAGATTTTTGCAAGACCGTTTATTGGAGCAATGGATGGTCATAGA
 ## Reference directory `-r`
 Directory containing BLAST databases of the same genes that were retrieved for the sample of interest. Each database contains representative samples of the lineage of interest. The genes retrieved for the sample may only be a subset of the genes in the reference dataset. For example, the reference directory may contain 300 genes, of which 200 were retrieved for a sample.
   
-The BLAST reference databases need to be built from unaligned gene sequence data files that contain representative samples with known species identify of the lineage of interest. This only needs to be done once. Gene sequences can be retrieved, for example, from raw targeted sequence capture data using [HybPiper](https://github.com/mossmatters/HybPiper) or [CAPTUS](https://github.com/edgardomortiz/Captus). 
+The BLAST reference databases need to be built from unaligned gene sequence data files that contain representative samples with known species identity of the lineage of interest. This only needs to be done once. Gene sequences can be retrieved, for example, from raw targeted sequence capture data using [HybPiper](https://github.com/mossmatters/HybPiper) or [CAPTUS](https://github.com/edgardomortiz/Captus). 
 
 Building reference databases thus involves two steps:
 
 ### 1) Prepare sequence files in the right format
 First, you need to ensure that all sequence data files have the correct format:  
-- Gene sequences need to be unaligned and in `.FNA` format
+- Gene sequences need to be in fasta format and ending with an `.FNA` suffix
+- The gene files need to be named with the gene name, and nothing else than the gene name should be included before the `.FNA` suffix
 - Sample names in each file need to be identical.  
 - **Each reference sample name needs to start with genus and species name `<Genus>_<species>`**, followed by a unique identifier for the sample.
 - Use underscores `_` as separators in the reference sample names
@@ -164,7 +167,7 @@ This file is automatically produced during [Method calibration](https://github.c
 - First column contains the range of percentage of support
 - Columns two to four contain the probability of the identification being `correct`, `close` or `wrong` for this range
   - `correct`: correct identification to species
-  - `close`: correct identification to species group
+  - `close`: correct identification to species group but not to species
   - `wrong`: incorrect identification to both species and species group
 
 **Example confidence file**  
@@ -180,7 +183,7 @@ File `calibration_confidence_support.csv`:
   
 
 ## Species groups `-s` (optional)
-File specifying for each species to which user-defined group of closely species it belongs, such as species complex or genus.
+File specifying for each species to which user-defined group of closely-related species it belongs, such as species complex or genus.
 
 **Requirements:**  
 - Comma-separated `.csv` file
