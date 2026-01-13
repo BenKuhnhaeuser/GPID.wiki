@@ -20,5 +20,5 @@ The key steps of the GeneParliamentID pipeline are:
 6. Select identification with most support as the **top identification**
 7. Evaluate confidence in the top identification based on the percentage of genes supporting this identification  
 <img width="800" alt="GeneParliamentID pipeline" src="https://github.com/user-attachments/assets/57cf5a9f-b1e0-46da-85ba-d020ff2c93a6" />  
-  
+
 For a worked example using test data, see the [Tutorial](https://github.com/BenKuhnhaeuser/GPID/wiki/Tutorial).
