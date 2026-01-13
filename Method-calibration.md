@@ -5,18 +5,21 @@ For method calibration, you require a test dataset (see below) and a reference d
 
 ## Test dataset
 
-Method calibration requires a test dataset of samples with known species identity. Test samples should be expert-identified, e.g. by taxonomists. Voucher specimens of the test samples should be deposited in a museum or herbarium to allow validation of the identification. Gene sequences of the test samples can be retrieved from targeted sequence capture data using, for example, [HybPiper](https://github.com/mossmatters/HybPiper) or [CAPTUS](https://github.com/edgardomortiz/Captus).   
+Method calibration requires a test dataset of samples with known species identity.  
+Gene sequences of the test samples can be retrieved from targeted sequence capture data using, for example, [HybPiper](https://github.com/mossmatters/HybPiper) or [CAPTUS](https://github.com/edgardomortiz/Captus).   
   
 **Guidelines for assembling a good test dataset:**
+- Test samples should be expert-identified, e.g. by taxonomists.  
+- Voucher specimens of the test samples should ideally be deposited in a museum or herbarium to allow validation of the identification. 
 - Reflect the taxonomic diversity of species across the lineage of interest. This is to ensure that the method is calibrated for the entire lineage, including taxonomically challenging species. 
 - Reflect different data qualities. This helps to identify minimum thresholds for data quality.
 - Sufficient number of test samples. The more samples, the more reliable the method calibration will be. While we can't offer a definitive number, we found that approximately 100 samples can allow good insights into the effect of different calibration decisions.
 
 ## Method calibration
-Method calibration involves running the GeneParliamentID pipeline with a large number of different settings to assess the effect of different pipeline parameters and filtering thresholds on overall accuracy (the percentage of correctly identified samples) and retrievability (the percentage of samples retrieved following application of filters). For each parameter that can be changed, a plot of accuracy and retrievability depending on the filtering threshold is produced. This enables you to make an informed decision on the optimal thresholds and parameters in four steps (see below), one at a time:  
+Method calibration involves running the GeneParliamentID pipeline with a large number of different settings to assess the effect of different pipeline parameters and filtering thresholds on overall accuracy (the percentage of correctly identified samples) and retrievability (the percentage of samples passing the data filtering thresholds). For each parameter that can be changed, a plot of accuracy and retrievability depending on the filtering threshold is produced. This enables you to make an informed decision on the optimal thresholds and parameters in four steps (see below), one at a time:  
 
 1. Select optimal **alignment filtering thresholds**
-2. Calculate gene performance (percentage of correct identifications) and select optimal **gene performance thresholds**
+2. Calculate gene performance (percentage of correct identifications) and select optimal **gene performance threshold**
 3. Select minimum **parliament size threshold**  
 4. **Estimate confidence** of identification depending on the percentage of genes supporting the top identification  
 
@@ -29,7 +32,7 @@ To allow full flexibility in selecting parameters, method calibration is conduct
 Directory containing multiple unaligned genes, each comprising all retrieved sequences for the test samples.  
     
 **Requirements:**  
-- Gene sequences need to be unaligned and in `.FNA` format.
+- Gene sequences need to be fasta files ending with a `.FNA` suffix.
 - Gene names need to match the gene names in the reference dataset.  
 - Each test sample name needs to start with genus and species name `<Genus>_<species>`, followed by a unique identifier for the sample.
 - Use underscores `_` as separators in the sample names.
@@ -180,7 +183,7 @@ After each calibration step, the optimal thresholds need to be **manually specif
 
 The script requires the file `blast.tsv` as an input. Optionally, a file specifying for each species a species group can be provided.  
 
-Places in the script where user input is required are highlighted using `INPUT REQUIRED`, the remaining script should note be changed.
+Places in the script where user input is required are highlighted using `INPUT REQUIRED`, the remaining script should not be changed.
 
 **Adjusting thresholds**
 - Thresholds are always defined as a sequence (seq) of values between a minimum value and maximum value, with the specified step size
@@ -188,7 +191,7 @@ Places in the script where user input is required are highlighted using `INPUT R
 - Thresholds can be adjusted for each variable as desired by changing the minimum, maximum, or step size
 
 ## 1. Alignment filtering thresholds
-In step 1, the script explores the impacts of different filtering thresholds for the following alignment variables, assessing each variable independently:
+In step 1, the script explores the impacts of different filtering thresholds for the following BLAST alignment variables, assessing each variable independently:
 - Minimum alignment similarity
 - Minimum alignment length
 - Maximum alignment gap openings
@@ -197,15 +200,16 @@ In step 1, the script explores the impacts of different filtering thresholds for
 - Minimum Bit-score  
 
 Based on the figures produced, the optimal thresholds for the dataset need to be specified for each variable.  
-Guidelines:
+  
+**Guidelines:**
 - To decide on which alignment filtering thresholds are optimal, we recommend balancing accuracy with retrievability.
 - Keep in mind that stricter filtering thresholds often lead to higher accuracy but lower retrievability.
-- As a default, thresholds established in the main manuscript across rattans and mahoganies are specified.
+- Thresholds established in the main manuscript across rattans and mahoganies are specified to provide guidance.
 
 **Example:**  
 The below figure shows the impact of increasing minimum thresholds for alignment length on accuracy and retrievability.  
 Accuracy (solid line) initially slightly increases at a threshold of 100 bp, but decreases again at higher thresholds.
-Retrievability (dashed line) remains initially initially at maximum until 800 bp, and decreases at higher thresholds.  
+Retrievability (dashed line) remains initially at maximum until 800 bp, and decreases at higher thresholds.  
 Overall, a threshold of 100 bp is selected as optimal because it optimises accuracy whilst maintaining maximum retrievability.
 <img width="800" alt="Alignment length filtering" src="https://github.com/user-attachments/assets/d7815f38-8bea-44a4-80b9-21d1a020c7d6" />
   
@@ -221,13 +225,13 @@ This step assesses the impact of different minimum thresholds of parliament size
 Based on the outputs produced, the optimal parliament size threshold for the dataset needs to be specified.
 
 ## 4. Estimate confidence in identification
-This step estimates confidence in the top identification for each test sample, i.e. the identification with the highest support in the Gene Parliament.  
+This step calculates the percentage of test samples with correct, close or wrong identification depending on the percentage of genes supporting the identification.  
 
 First, the top identification for each sample is retrieved.  
-Second, the top identifications are assigned to "bins" depending on the percentage of genes supporting the top identification, and for each bin a confidence estimate (percentage of correct, close and wrong identifications) is calculated.
-- The range of support is first divided into n equal-sized bins
-- The top identifications are assigned to bins depending on the percentage of genes supporting the identification
-- For each bin, the percentage of correct, close and wrong identifications is estimated, and the number of samples assigned to the bin is calculated  
+Second, the top identifications are assigned to "bins" depending on the percentage of genes supporting the top identification, and for each bin the percentage of samples with correct, close and wrong identifications is calculated.
+- The range of support is first divided into equal-sized bins
+- The top identifications are assigned to bins depending on the percentage of genes supporting the identification  
+- For each bin, the percentage of correct, close and wrong identifications is estimated  
 By default, confidence estimates are produced for between 1 and 10 bins (the number of bins can be adjusted freely). For example, if the number of bins is set to 5, five categories of `0-20%`, `>20-40%`, `>40-60%`, `>60-80%` and `>80-100%` are created. A top identification supported by 37% of genes would be assigned the category `>20-40%`.
 
 For each number of bins, a plot showing support for each bin is produced.  
