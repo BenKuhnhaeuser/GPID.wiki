@@ -7,7 +7,7 @@ This tutorial will guide you through sample identification using the GeneParliam
 Options:
 1. Clone the repository (recommended)  
 `git clone https://github.com/BenKuhnhaeuser/GPID.git`  
-This option also downloads all example files and calibration file templates.
+This option also downloads all example files and calibration file templates. If using this option, the scripts folder will be placed in the main GPID directory downloaded.
 
 2. Download the scripts using the command line
 `wget https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/scripts`   
@@ -149,13 +149,11 @@ File `species_groups.csv`:
 `conda activate gpid`
 
 **Export path to directory containing GeneParliamentID scripts**  
-`export PATH=$PATH:</path/to/gpid/scripts>`  
+`export PATH=$PATH:/path/to/gpid/scripts`  
 This allows to execute the scripts from any location.  
   
 Notes:  
-- Change `</path/to/gpid/scripts>` to the actual path on your machine
-- Remember to omit the angle brackets, e.g. $PATH:/path/to/gpid/scripts
-- Do not include the script itself in the path
+- Change `/path/to/gpid/scripts` to the actual path to the scripts directory on your machine
 - This path will only be valid for the length of your session
   
 **Run GeneParliamentID**  
@@ -181,7 +179,7 @@ In this case, a clear majority of genes (45.1%) support the identification as *E
 <img width="800" alt="Gene Parliament CQL_2" src="https://github.com/user-attachments/assets/d3b1d9da-e18f-4507-bfb4-8ee523509d68" />
 
 ## Gene Parliament table  
-To see all identifications that were retrieved, we can have a look at the Gene Parliament table. Importantly, the table contains for the top identification information on the probability of the identification being correct (correct to species level), close (correct to species group) or wrong (neither correct to species nor to species group). This probability is based on the percentage of genes supporting the top identification (`Support_pct`) and was estimated using a test dataset during method calibration.  
+To see all identifications that were retrieved, we can have a look at the Gene Parliament table. Importantly, the table contains for the top identification information on the probability of the identification being correct (correct to species level), close (correct to species group) or wrong (neither correct to species nor to species group). This probability is based on the percentage of genes supporting the top identification (`Support_pct`) and was obtained from the file `calibration_confidence_support.csv`, which was generated during method calibration using a test dataset.  
 
 In this case, the table indicates a probability of 82.14% that the identification is `correct` to species level, and a further 17.86% (thus totaling 100%) that the identification is `close`, i.e. correct to species group (in this case genus). The probability that the identification is `wrong`, i.e. neither correct nor close, is estimated to be 0. Overall, we can be fully confident that the sample belongs to the genus *Entandrophragma*, and have high confidence that it was taken from the species *Entandrophragma_angolense*.  
   
