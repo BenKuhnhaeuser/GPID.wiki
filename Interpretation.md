@@ -19,7 +19,7 @@ Example file `Sample_1_gpid.csv`:
 - `Sample`: Sample identified using GeneParliamentID
 - `Rank`: Ranking of identification, sorted by percentage of support
 - `Identification`: Species-level identification 
-- `Species_group`: Species group to which the identification belongs (if species group have been specified)
+- `Species_group`: Species group to which the identification belongs (if species groups have been specified)
 - `Support_pct`: Percentage of genes supporting the identification
 - `Support_count`: Number of genes supporting the identification
 - `Parliament_size`: Number of genes in the Gene Parliament
@@ -31,12 +31,13 @@ Example file `Sample_1_gpid.csv`:
 
   Note that the data checks are conducted in sequence. E.g., `FAILED_2` implies that at least one gene passed the gene performance threshold.
   
-The identification supported by most genes is the **top identification**. For the top identification only, the probabilities of the identification being `correct`, `close` or `wrong` are given based on the percentage of genes supporting the identification, which was established using a test dataset (see [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration#4-estimate-confidence-in-identification)):
+The identification supported by most genes is the **top identification**. For the top identification only, the probabilities of the identification being `correct`, `close` or `wrong` are given based on the percentage of genes supporting the identification, following criteria that were established using a test dataset (see [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration#4-estimate-confidence-in-identification)):
 - `ID_correct_pct`: Probability that the top identification is `correct`, i.e. correct to species level  
-- `ID_close_pct`: Probability that the top identification is `close`, i.e. correct to species group (if provided), excluding `correct` identifications.    
+- `ID_close_pct`: Probability that the top identification is `close`, i.e. correct to species group (if provided), excluding `correct` identifications.   
 - `ID_wrong_pct`: Probability that the top identification is `wrong`, i.e. neither correct to species nor to species group  
   
-  Note: Because `ID_close_pct` does not include `correct` identifications, `ID_close_pct` and `ID_correct_pct` need to be added to retrieve the probability that an identification is correct to species group. For example, if `ID_correct_pct` is `72%` and `ID_close_pct` is `14%`, the probability of the identification to be correct to species group is `72% + 14% = 86%`.
+  Notes: Because `ID_close_pct` does not include `correct` identifications, `ID_close_pct` and `ID_correct_pct` need to be added to retrieve the probability that an identification is correct to species group. For example, if `ID_correct_pct` is `72%` and `ID_close_pct` is `14%`, the probability of the identification to be correct to species group is `72% + 14% = 86%`. `ID_wrong_pct` equals to `100 - (ID_correct_pct + ID_close_pct)`.
+
 
 ## Gene Parliament figure
 For more intuitive interpretation, the Gene Parliament is also represented as a type of bar chart termed a "lollipop plot". A maximum of the 10 highest-supported identifications is shown to maintain readability. 
@@ -51,9 +52,9 @@ Example file `Sample_1_gpid.jpg`:
 
 **Interpretation of the Gene Parliament plot:**
 - Each identification is represented as a horizontal line
-- The length of the line representing the percentage of genes supporting the identification
+- The length of the line represents the percentage of genes supporting the identification
 - To aid interpretation, the circle at the tip of the "lollipop" is coloured depending on the species group (if specified) 
-- Next to each the lollipop tip, the following information is provided:
+- Next to each lollipop tip, the following information is provided:
   - Species identification
   - Species group (if specified)
   - Number of genes supporting identification
@@ -105,11 +106,11 @@ Characteristics:
 | *Species I* | Group A |4.29 | 15 |
 
 **Interpretation:**  
-The identification as *Species H* is supported by 55 genes (15.71%), only marginally more than the second-most supported identification *Species Q* (51 genes / 14.57%), and *Species B* (41 genes / 11.71%). All three species, which also belong to the same species group, Group C, are therefore plausible identifications. Other identifications have substantially lower support and can thus be disregarded.  
+The identification as *Species H* is supported by 55 genes (15.71%), only marginally more than the second-most supported identification *Species Q* (51 genes / 14.57%), and *Species B* (41 genes / 11.71%). All three species, which also belong to the same species group, Group C, are therefore plausible identifications.  
   
 The data checks indicate that all filtering thresholds have been passed, indicating that there is sufficient data for a reliable identification.  
   
-Based on the results of method calibration using test samples and the percentage of genes supporting the identification, the probability for the top identification to be correct is estimated to be 36%, but the identification to species Group C is is estimated to be correct at a further 61% (97% total). The probability of the identification to be neither correct to species nor to species group is 3%.
+Based on the results of method calibration using test samples and the percentage of genes supporting the identification, the probability for the top identification to be correct is estimated to be 36%, but the identification to species Group C is estimated to be correct at a further 61% (97% total). The probability of the identification to be neither correct to species nor to species group is 3%.
 
 ## 3. Identification not possible due to insufficient data
 Characteristics:
