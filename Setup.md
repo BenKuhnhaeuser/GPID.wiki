@@ -5,14 +5,14 @@ This page contains instructions to set up the software environment for running t
 Options:
 1. Clone the repository (recommended)  
 `git clone https://github.com/BenKuhnhaeuser/GPID.git`  
-This option also downloads all example files and calibration file templates.
+This option also downloads all example files and calibration file templates. If using this option, the `scripts` folder will be placed in the main `GPID` directory downloaded.
 
 2. Download the scripts using the command line  
 `wget https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/scripts`   
 
 3. Download the scripts manually by [clicking this link](https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/scripts).
 
-This will download a folder `scripts` with the following scripts:
+Each of these options will download a folder `scripts` with the following scripts:
 - `gpid`: The main script, to be used with the command line
 - `parliament.R`: an R script that is called internally by `gpid`. This script cannot be used on its own.
 - `calibration.R`: an interactive R script for method calibration
@@ -34,7 +34,7 @@ There are two options for doing this:
 - You therefore need to run this command each time you open a new terminal
   
 **2. Permanently add PATH to shell startup file**  
-To do this, you need to put include the same line in your shell startup file (`~/.bashrc`, `~/.zshrc`, etc.):  
+To do this, you need to include the same line in your shell startup file (`~/.bashrc`, `~/.zshrc`, etc.):  
 `export PATH=$PATH:/path/to/gpid/scripts`    
 - This startup file is located in your home directory `~/`.
 - Note that this file is often hidden.
@@ -47,7 +47,7 @@ This change only takes effect when you open a new terminal. If you want it to ta
 To verify that the scripts can now be executed, run from any location:  
 `gpid`  
 
-This should results in the following message:  
+This results in the following message:  
 ```
 Usage: gpid -i <sample directory> -r <reference directory> -g <gene performance file> -t <thresholds file> -c <confidence support file> [-s <species groups file>]
 ```
