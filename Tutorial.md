@@ -3,7 +3,7 @@ This tutorial will guide you through sample identification using the GeneParliam
 # Preparations
 
 ## Installation
-### Download repository including scripts
+### Download repository
 Options:
 1. Download using the command line  
 `git clone https://github.com/BenKuhnhaeuser/GPID.git`  
