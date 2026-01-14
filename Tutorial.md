@@ -3,44 +3,44 @@ This tutorial will guide you through sample identification using the GeneParliam
 # Preparations
 
 ## Installation
-### GeneParliamentID scripts
+### Download repository including scripts
 Options:
-1. Clone the repository (recommended)  
+1. Download using the command line  
 `git clone https://github.com/BenKuhnhaeuser/GPID.git`  
-This option also downloads all example files and calibration file templates. If using this option, the scripts folder will be placed in the main GPID directory downloaded.
+This will create a folder `GPID` with the repository contents.
 
-2. Download the scripts using the command line
-`wget https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/scripts`   
+2. Download manually by [clicking this link](https://github.com/BenKuhnhaeuser/GPID/archive/refs/heads/main.zip)  
+This will download a folder `GPID-main.zip` with the repository contents.  
+You need to extract the contents of the folder on your machine.
+  
+The downloaded repository contains the following directories and files:  
+- `scripts`: directory containing all scripts used by GeneParliamentID
+  - `gpid`: The main script, to be used with the command line
+  - `parliament.R`: an R script that is called internally by `gpid`. This script cannot be used on its own.
+  - `calibration.R`: an interactive R script for method calibration
+- `templates`: directory containing templates of calibration and species groups files
+- `example_data.tar.gz`: compressed directory containing example data for the tutorial
+- `README.md`: instructions of the GitHub main page
+- `LICENSE`: license file
 
-3. Download the scripts manually by [clicking this link](https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/scripts).
+### Extract example files
+Options:
+1. Using the command line:  
+`tar -zxvf example_data.tar.gz`  
+
+2. Manually by double-clicking on the file.
 
 ### Make scripts executable
-First, navigate to the scripts folder.  
+First, navigate to the `scripts` folder.  
 In the scripts folder, make the command line scripts executable using `chmod +x`:  
 
 `chmod +x gpid parliament.R`
 
-### Dependencies
+### Install dependencies
 Install dependencies in new [conda](https://www.anaconda.com/docs/getting-started/miniconda/main) environment:  
 `conda create --name gpid`  
 `conda activate gpid`  
 `conda install blast=2.17.0 r=4.5.0 r-optparse=1.7.5 r-dplyr=1.1.4 r-tidyr=1.3.1 r-strex=2.0.1 r-withr=3.0.2 r-ggplot2=4.0.0 r-rcolorbrewer=1.1_3 r-ggtext=0.1.2`  
-
-## Download example data
-### Download  
-Options:
-1. If you cloned the GitHub repository, the file `example_data.tar.gz` will already be in your repository
-
-2. Using the command line:  
-`wget https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/example_data.tar.gz`
-
-2. Manually by [clicking this link](https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/example_data.tar.gz).  
-
-### Unzip
-Either using the command line:  
-`tar -zxvf example_data.tar.gz`  
-
-Or manually by double-clicking on the file.
 
 ## Example data explained
 The extracted directory contains the following four folders:
