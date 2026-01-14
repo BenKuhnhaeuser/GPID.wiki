@@ -1,24 +1,28 @@
 This page contains instructions to set up the software environment for running the GeneParliamentID (GPID) pipeline.
 
 ## GeneParliamentID scripts
-### Download scripts
+### Download repository including scripts
 Options:
-1. Clone the repository (recommended)  
+1. Download using the command line  
 `git clone https://github.com/BenKuhnhaeuser/GPID.git`  
-This option also downloads all example files and calibration file templates. If using this option, the `scripts` folder will be placed in the main `GPID` directory downloaded.
+This will create a folder `GPID` with the repository contents.
 
-2. Download the scripts using the command line  
-`wget https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/scripts`   
-
-3. Download the scripts manually by [clicking this link](https://github.com/BenKuhnhaeuser/GPID/raw/refs/heads/main/scripts).
-
-Each of these options will download a folder `scripts` with the following scripts:
-- `gpid`: The main script, to be used with the command line
-- `parliament.R`: an R script that is called internally by `gpid`. This script cannot be used on its own.
-- `calibration.R`: an interactive R script for method calibration
+2. Download manually by [clicking this link](https://github.com/BenKuhnhaeuser/GPID/archive/refs/heads/main.zip)  
+This will download a folder `GPID-main.zip` with the repository contents.  
+You need to extract the contents of the folder on your machine.
   
+The downloaded repository contains the following directories and files:  
+- `scripts`: directory containing all scripts used by GeneParliamentID
+  - `gpid`: The main script, to be used with the command line
+  - `parliament.R`: an R script that is called internally by `gpid`. This script cannot be used on its own.
+  - `calibration.R`: an interactive R script for method calibration
+- `templates`: directory containing templates of calibration and species groups files
+- `example_data.tar.gz`: compressed directory containing example data for the tutorial
+- `README.md`: instructions of the GitHub main page
+- `LICENSE`: license file
+    
 ### Make scripts executable
-First, navigate to the scripts folder.  
+First, navigate to the `scripts` folder.  
 In the scripts folder, make the command line scripts executable using `chmod +x`:  
 
 `chmod +x gpid parliament.R`
