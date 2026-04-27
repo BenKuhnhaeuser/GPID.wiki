@@ -155,8 +155,12 @@ This allows to execute the scripts from any location.
 Notes:  
 - Change `/path/to/gpid/scripts` to the actual path to the scripts directory on your machine
 - This path will only be valid for the length of your session
+
+**Conduct Method calibration**  
+Before running GeneParliamentID for the first time, we strongly recommend conducting [Method calibration](https://github.com/BenKuhnhaeuser/GPID/wiki/Method-calibration) to increase and assess the accuracy of identification.  
+This only needs to be conducted once for any lineage or dataset.  
   
-**Run GeneParliamentID**  
+**Run GeneParliamentID pipeline**  
 To run the GeneParliamentID pipeline using the example data, execute the following command from the `example_data` directory:  
   
 `gpid -i samples/CQL_2/ -r reference/ -g calibration/calibration_gene_performance.csv -t calibration/calibration_filtering_thresholds.csv -c calibration/calibration_confidence_support.csv -s species_groups/species_groups.csv`
