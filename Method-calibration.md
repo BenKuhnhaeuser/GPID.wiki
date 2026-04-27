@@ -79,7 +79,7 @@ TCAACTCTAGCTCTGATTAACAGTTCCGGCACATTGGTTTCTGTACAAAAGGCAATTGCT
 ```  
 
 ## Reference dataset
-Directory containing multiple unaligned genes, each comprising all retrieved sequences for the test samples.  
+Directory containing multiple unaligned genes, each comprising all retrieved sequences for the reference samples.  
 The structure and requirements are the same as for the test dataset.   
     
 **Requirements:**  
